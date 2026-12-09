@@ -601,9 +601,9 @@ function renderEmail(D,mode){
   people:k=>{const n=+k.cols,s=n===3?110:132;const card=(x,j)=>`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="font-family:${F};text-align:center;padding:4px">${photo(x.img,s,s,0,'items.'+j+'.img',true)}<div style="font-weight:500;font-size:17px;line-height:22px;color:${I};margin-top:12px">${esc(x.name)}</div><div style="font-size:14px;line-height:20px;color:${M}">${esc(x.role)}</div>${x.note?`<div style="display:inline-block;margin-top:8px;background:${Sf};color:${Pd};border-radius:999px;padding:3px 12px;font-family:${F2};font-size:13px;line-height:18px;font-weight:600">${esc(x.note)}</div>`:''}</td></tr></table>`;
    return T(`${k.title?`<h2 style="margin:0 0 16px;font-family:${F};font-weight:500;font-size:20px;line-height:26px;color:${I}">${esc(k.title)}</h2>`:''}${grid(k.items,n,18,card)}`,'16px 24px 4px')},
   big:k=>{const st=k.style||'orange',bg=st==='orange'?P:st==='light'?Sf:'#ffffff',fg=st==='orange'?'#ffffff':I,ac=st==='orange'?'#ffffff':P,sub=st==='orange'?'#ffffff':M;
-   const im=(src,w,alt,fb,fs)=>src?(ex?`<img src="${reg({src,w,kind:'png'})}" width="${w}" alt="${esc(alt)}" style="display:block;width:${w}px;max-width:100%;height:auto;border:0;margin:0 auto">`:`<img src="${src}" alt="${esc(alt)}" style="display:block;width:${w}px;max-width:100%;height:auto;margin:0 auto">`):`<div style="font-family:${F};font-weight:500;font-size:${fs}px;line-height:${Math.round(fs*1.1)}px;color:${fb}">${esc(alt)}</div>`;
+   const im=(src,w,alt,fb,fs,wt=500)=>src?(ex?`<img src="${reg({src,w,kind:'png'})}" width="${w}" alt="${esc(alt)}" style="display:block;width:${w}px;max-width:100%;height:auto;border:0;margin:0 auto">`:`<img src="${src}" alt="${esc(alt)}" style="display:block;width:${w}px;max-width:100%;height:auto;margin:0 auto">`):`<div style="font-family:${F};font-weight:${wt};font-size:${fs}px;line-height:${Math.round(fs*1.1)}px;color:${fb}">${esc(alt)}</div>`;
    const k1=bigKey(k,D,1),k2=bigKey(k,D,2),bot=k.mode==='wait'?k.wait:k.date;
-   const h=k.title?im(k._b1&&k._bk1===k1?k._b1:'',k._w1,k.title,fg,50):'';
+   const h=k.title?im(k._b1&&k._bk1===k1?k._b1:'',k._w1,k.title,st==='light'?P:fg,50,400):'';
    const d=bot?im(k._b2&&k._bk2===k2?k._b2:'',k._w2,bot,ac,40):'';
    const kick=k.kicker?`<table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto 22px"><tr><td bgcolor="${st==='orange'?'#ffffff':P}" style="background:${st==='orange'?'#ffffff':P};border-radius:999px;padding:7px 16px;font-family:${F};font-size:13px;line-height:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:${st==='orange'?P:'#ffffff'}">${esc(k.kicker)}</td></tr></table>`:'';
    const line=d?`<table role="presentation" align="center" width="64" cellpadding="0" cellspacing="0" border="0" style="margin:26px auto 22px"><tr><td height="3" bgcolor="${ac}" style="height:3px;line-height:3px;font-size:0;background:${ac};border-radius:3px;opacity:.85">&nbsp;</td></tr></table>`:'';
@@ -645,10 +645,10 @@ function renderEmail(D,mode){
 
 /* ---------- títulos como imagem (fonte da marca em qualquer Outlook) ---------- */
 const titleKey=(k,D)=>k.title+'|'+D.brand.ink+'|w500';
-const bigKey=(k,D,n)=>{const st=k.style||'orange',c=n===1?(st==='orange'?'#ffffff':D.brand.ink):(st==='orange'?'#ffffff':D.brand.primary);return (n===1?k.title:(k.mode==='wait'?k.wait:k.date))+'|'+c+'|'+n};
-async function txtImg(text,color,fs,lh,W){
- await document.fonts.load(`500 ${fs}px 'Suncoast HUM'`).catch(()=>{});
- const c=document.createElement('canvas'),x=c.getContext('2d'),fnt=`500 ${fs}px 'Suncoast HUM',Arial,sans-serif`;x.font=fnt;
+const bigKey=(k,D,n)=>{const st=k.style||'orange',c=n===1?(st==='orange'?'#ffffff':st==='light'?D.brand.primary:D.brand.ink):(st==='orange'?'#ffffff':D.brand.primary);return (n===1?k.title:(k.mode==='wait'?k.wait:k.date))+'|'+c+'|'+n+'|w400'};
+async function txtImg(text,color,fs,lh,W,wt=500){
+ await document.fonts.load(`${wt} ${fs}px 'Suncoast HUM'`).catch(()=>{});
+ const c=document.createElement('canvas'),x=c.getContext('2d'),fnt=`${wt} ${fs}px 'Suncoast HUM',Arial,sans-serif`;x.font=fnt;
  const lines=[];for(const para of String(text).split('\n')){let cur='';for(const w of para.split(/\s+/)){const t=cur?cur+' '+w:w;if(x.measureText(t).width>W&&cur){lines.push(cur);cur=w}else cur=t}lines.push(cur)}
  c.width=Math.min(W,Math.ceil(Math.max(...lines.map(l=>x.measureText(l).width)))+8);c.height=lines.length*lh+Math.round(fs*.3);x.font=fnt;x.fillStyle=color;x.textBaseline='top';x.textAlign='center';
  lines.forEach((l,i)=>x.fillText(l,c.width/2,i*lh+Math.round(fs*.12)));return {src:c.toDataURL('image/png'),w:Math.round(c.width/2)};
@@ -678,7 +678,7 @@ async function ensureAssets(){
  try{const todo=[];eachIcon(S.blocks,ic=>{const key=icKey(ic,S.brand);if(ic._key!==key||!ic.src)todo.push([ic,key])});
   for(const [ic,key] of todo){ic.src=await drawIcon(ic,S.brand);ic._key=key;ch=true}
   for(const k of S.blocks)if(k.type==='big'){const st=k.style||'orange';const k1=bigKey(k,S,1),k2=bigKey(k,S,2),bot=k.mode==='wait'?k.wait:k.date;
-   if(k.title&&k._bk1!==k1){const t=await txtImg(k.title,st==='orange'?'#ffffff':S.brand.ink,104,112,496*2);k._b1=t.src;k._w1=t.w;k._bk1=k1;ch=true}
+   if(k.title&&k._bk1!==k1){const t=await txtImg(k.title,st==='orange'?'#ffffff':st==='light'?S.brand.primary:S.brand.ink,104,112,496*2,400);k._b1=t.src;k._w1=t.w;k._bk1=k1;ch=true}
    if(bot&&k._bk2!==k2){const t=await txtImg(bot,st==='orange'?'#ffffff':S.brand.primary,84,92,496*2);k._b2=t.src;k._w2=t.w;k._bk2=k2;ch=true}}
   for(const k of S.blocks)if(k.type==='title'&&k.asImg==='yes'&&k.title){const key=titleKey(k,S);if(k._tkey!==key){const t=await titleImg(k,S);k._timg=t.src;k._tw=t.w;k._tkey=key;ch=true}}
  }finally{busyGen=false}
