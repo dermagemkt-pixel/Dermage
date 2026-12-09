@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instalar Comunicados Dermage</title>
+<style>
+/* VOICE: guia de instalação curto e confiante
+   IDEA: um cartão de boas-vindas de produto, laranja e branco
+   PICTURE: o ícone do suplemento grande, com os 3 passos ao lado
+   COLOUR/TYPE: laranja #FF881B, branco, cinza claro; Suncoast HUM
+   LAYOUT: faixa laranja com título e botão, passos numerados abaixo */
+@font-face{font-family:'Suncoast HUM';src:url(fonts/suncoasthum-regular.ttf) format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Suncoast HUM';src:url(fonts/suncoasthum-medium.otf) format('opentype');font-weight:500;font-display:swap}
+@font-face{font-family:'Suncoast HUM';src:url(fonts/suncoasthum-semibold.ttf) format('truetype');font-weight:600 800;font-display:swap}
+:root{color-scheme:light;--o:#FF881B;--ink:#232323;--mut:#6F6F6F;--line:#E6E6E6;--soft:#F4F4F4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.55 'Suncoast HUM',Arial,sans-serif}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--o);color:#fff;padding:clamp(28px,5vw,56px) max(5vw,18px)}
+.in{max-width:920px;margin:0 auto}
+.hero .in{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.hero img.logo{height:34px;display:block;margin-bottom:22px}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.05;font-weight:500;margin:0 0 10px;text-wrap:balance}
+.hero p{margin:0;font-size:17px;max-width:520px;opacity:.95}
+.hero .t{flex:1 1 320px}
+.app{width:132px;height:132px;border-radius:32px;box-shadow:0 18px 40px rgba(0,0,0,.18);flex:none;background:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:#fff;color:#C2600A;font:600 16px 'Suncoast HUM',Arial,sans-serif;cursor:pointer;margin-top:22px;text-decoration:none}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.addr{margin-top:12px;font-size:13px;opacity:.9;overflow-wrap:anywhere}
+</style>
+<header class="hero"><div class="in">
+  <div class="t">
+    <img class="logo" src="logo-dermage.png" alt="dermage">
+    <h1>Comunicados Dermage no seu Outlook</h1>
+    <p>Monte comunicados internos no visual da marca e insira direto numa mensagem nova, com fotos, assunto e destinatários.</p>
+    <button class="btn" id="dl">Baixar o arquivo de instalação</button>
+    <div class="addr" id="addr"></div>
+  </div>
+  <img class="app" src="assets/icon-128.png" alt="">
+</div></header>
+
+<style>
+.steps{padding:clamp(24px,4vw,48px) max(5vw,18px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px}
+.st{background:#fff;border-radius:20px;padding:20px}
+.st b.n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--o);color:#fff;font-weight:600;margin-bottom:12px}
+.st h2{font-size:19px;line-height:1.25;font-weight:500;margin:0 0 8px}
+.st ol{margin:0;padding-left:20px;color:var(--mut);font-size:15px}
+.st li{margin:4px 0}
+.st code{background:var(--soft);border-radius:6px;padding:1px 6px;font-size:14px;color:var(--ink)}
+.st a{color:#C2600A;font-weight:600}
+.warn{margin-top:14px;background:#fff;border-radius:16px;padding:14px 18px;font-size:14px;color:var(--mut)}
+.warn:empty{display:none}
+.more{margin-top:14px;font-size:14px;color:var(--mut)}
+.more a{color:#C2600A;font-weight:600}
+</style>
+<main class="steps"><div class="in">
+  <div class="grid">
+    <section class="st"><b class="n">1</b><h2>Baixe o arquivo</h2>
+      <ol><li>Clique em <b>Baixar o arquivo de instalação</b> aqui em cima.</li><li>Vai baixar o <code>manifest.xml</code>. Ele só funciona com este endereço.</li></ol></section>
+    <section class="st"><b class="n">2</b><h2>Instale no seu Outlook</h2>
+      <ol><li>Abra <a href="https://aka.ms/olksideload" target="_blank" rel="noopener">aka.ms/olksideload</a> com a conta da Dermage.</li><li>Na janela de suplementos, vá em <b>Meus suplementos</b>.</li><li>Em <b>Suplementos personalizados</b>, clique em <b>Adicionar um suplemento personalizado → Adicionar do arquivo</b>.</li><li>Escolha o <code>manifest.xml</code> e confirme.</li></ol></section>
+    <section class="st"><b class="n">3</b><h2>Use numa mensagem nova</h2>
+      <ol><li>No Outlook, clique em <b>Novo e-mail</b>.</li><li>Na barra da mensagem, clique em <b>Comunicados</b>. Se não aparecer, procure em <b>Aplicativos</b> ou no menu <b>…</b></li><li>Monte o comunicado e toque em <b>Inserir no e-mail</b>. Depois é só enviar.</li></ol></section>
+  </div>
+  <div class="warn" id="warn"></div>
+  <p class="more">No Outlook do Windows, o botão pode levar algumas horas para aparecer depois da instalação; no Outlook na web costuma ser na hora. Para instalar para a empresa toda de uma vez, envie o mesmo <code>manifest.xml</code> para a TI publicar em <b>Aplicativos integrados</b> do centro de administração do Microsoft 365. Quer ver o editor antes? <a href="taskpane.html">Abrir aqui no navegador</a>.</p>
+</div></main>
+
+<script>
+{
+const base=location.href.replace(/[#?].*$/,'').replace(/[^/]*$/,'');
+const origin=location.origin;
+const addr=document.getElementById('addr'),warn=document.getElementById('warn'),btn=document.getElementById('dl');
+addr.textContent='Endereço deste suplemento: '+base;
+if(location.protocol!=='https:'){warn.textContent='Atenção: o Outlook só aceita suplementos publicados em um endereço https. Publique esta pasta (por exemplo no Netlify) e abra esta página pelo endereço publicado antes de baixar o arquivo.';}
+const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+function manifest(){
+ const u=p=>esc(base+p);
+ return `<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0" xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0" xsi:type="MailApp">
+  <Id>bd2944dc-185f-40eb-9aab-521a2548c66c</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Dermage</ProviderName>
+  <DefaultLocale>pt-BR</DefaultLocale>
+  <DisplayName DefaultValue="Comunicados Dermage"/>
+  <Description DefaultValue="Monte comunicados internos no visual da Dermage e insira na mensagem, com fotos, assunto e destinatários."/>
+  <IconUrl DefaultValue="${u('assets/icon-64.png')}"/>
+  <HighResolutionIconUrl DefaultValue="${u('assets/icon-128.png')}"/>
+  <SupportUrl DefaultValue="${u('index.html')}"/>
+  <AppDomains>
+    <AppDomain>${esc(origin)}</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Mailbox"/>
+  </Hosts>
+  <Requirements>
+    <Sets>
+      <Set Name="Mailbox" MinVersion="1.1"/>
+    </Sets>
+  </Requirements>
+  <FormSettings>
+    <Form xsi:type="ItemRead">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="${u('taskpane.html')}"/>
+        <RequestedHeight>250</RequestedHeight>
+      </DesktopSettings>
+    </Form>
+    <Form xsi:type="ItemEdit">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="${u('taskpane.html')}"/>
+      </DesktopSettings>
+    </Form>
+  </FormSettings>
+  <Permissions>ReadWriteItem</Permissions>
+  <Rule xsi:type="RuleCollection" Mode="Or">
+    <Rule xsi:type="ItemIs" ItemType="Message" FormType="Edit"/>
+    <Rule xsi:type="ItemIs" ItemType="Message" FormType="Read"/>
+  </Rule>
+  <DisableEntityHighlighting>false</DisableEntityHighlighting>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Requirements>
+      <bt:Sets DefaultMinVersion="1.3">
+        <bt:Set Name="Mailbox"/>
+      </bt:Sets>
+    </Requirements>
+    <Hosts>
+      <Host xsi:type="MailHost">
+        <DesktopFormFactor>
+          <ExtensionPoint xsi:type="MessageComposeCommandSurface">
+            <OfficeTab id="TabDefault">
+              <Group id="dermageComposeGroup">
+                <Label resid="Group.Label"/>
+                <Control xsi:type="Button" id="dermageOpenPane">
+                  <Label resid="Button.Label"/>
+                  <Supertip>
+                    <Title resid="Button.Label"/>
+                    <Description resid="Button.Tooltip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16"/>
+                    <bt:Image size="32" resid="Icon.32"/>
+                    <bt:Image size="80" resid="Icon.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <SourceLocation resid="Taskpane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16" DefaultValue="${u('assets/icon-16.png')}"/>
+        <bt:Image id="Icon.32" DefaultValue="${u('assets/icon-32.png')}"/>
+        <bt:Image id="Icon.80" DefaultValue="${u('assets/icon-80.png')}"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Taskpane.Url" DefaultValue="${u('taskpane.html')}"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Group.Label" DefaultValue="Dermage"/>
+        <bt:String id="Button.Label" DefaultValue="Comunicados"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="Button.Tooltip" DefaultValue="Abre o editor de comunicados internos da Dermage."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>
+`}
+btn.addEventListener('click',()=>{const blob=new Blob([manifest()],{type:'application/xml'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='manifest.xml';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<title>Comunicados Dermage</title>
+<style>
+/* VOICE: ferramenta de trabalho da Dermage — calma, direta, laranja e branco
+   IDEA: mesa de montagem de um comunicado: o e-mail no centro, como peça impressa sobre a mesa
+   PICTURE: o próprio e-mail ao vivo, clicável bloco a bloco, com cantos arredondados
+   COLOUR/TYPE: laranja Dermage dominante, branco, creme alaranjado de apoio; Suncoast HUM
+   LAYOUT: painel estreito do Outlook: abas no topo, e-mail em escala, propriedades em gaveta */
+@font-face{font-family:'Suncoast HUM';src:url(fonts/suncoasthum-regular.ttf) format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Suncoast HUM';src:url(fonts/suncoasthum-medium.otf) format('opentype');font-weight:500;font-display:swap}
+@font-face{font-family:'Suncoast HUM';src:url(fonts/suncoasthum-semibold.ttf) format('truetype');font-weight:600 800;font-display:swap}
+:root{color-scheme:light dark;--o:#FF881B;--o2:light-dark(#FF881B,#FFA14D);--bg:light-dark(#F3F3F3,#18181A);--pan:light-dark(#FFFFFF,#242426);--ink:light-dark(#232323,#F2F2F2);--mut:light-dark(#6F6F6F,#ABABAB);--line:light-dark(#E6E6E6,#38383A);--soft:light-dark(#F1F1F1,#303032);--f:'Suncoast HUM',Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f);overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--o);color:#fff;height:60px}
+.top img{height:26px;width:auto;display:block;margin-inline-end:auto}
+.ib{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;display:grid;place-items:center;flex:none}
+.ib:hover{background:rgba(255,255,255,.14)}
+.ib svg{width:18px;height:18px}
+.btn{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #fff;background:#fff;color:var(--o2);font-weight:600;white-space:nowrap}
+.btn:disabled{opacity:.6;cursor:default}
+.nav{position:sticky;top:60px;z-index:19;display:flex;gap:4px;background:var(--pan);padding:8px 10px;border-bottom:1px solid var(--line)}
+.nav button{flex:1;border:0;background:none;border-radius:999px;min-height:36px;font-size:14px;font-weight:500;color:var(--mut);padding:0 6px}
+.nav button.on{background:var(--o);color:#fff}
+.view{display:none;padding:14px 12px 140px}.view.on{display:block}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.chips button{min-height:34px;border-radius:999px;border:1.5px solid var(--line);background:var(--pan);padding:0 12px;font-size:13px;font-weight:500;color:var(--mut)}.chips button.on{background:var(--o);border-color:var(--o);color:#fff}
+.tpl{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--pan);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.tpl:hover{border-color:var(--o)}
+.tpl b{display:block;font-weight:600}.tpl small{color:var(--mut);font-size:13px;line-height:1.35;display:block}
+.tpl i{font-style:normal;font-weight:500;font-size:12px;color:var(--o2);display:block;margin-bottom:2px}
+.blks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.blk{border:1.5px solid var(--line);background:var(--pan);border-radius:14px;padding:10px;text-align:left;min-height:76px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+.blk:hover{border-color:var(--o)}
+.blk svg{width:22px;height:22px;color:var(--o)}
+.hint{font-size:13px;color:var(--mut);margin:4px 0 14px}
+.lbl{display:block;font-size:13px;font-weight:500;color:var(--mut);margin:14px 0 6px}
+.inp{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--pan);padding:10px 12px;font-size:16px}
+textarea.inp{min-height:96px;resize:vertical;line-height:1.45}
+.inp:focus{border-color:var(--o);outline:none}
+.row{display:flex;gap:8px;align-items:center}
+.sw{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);padding:0;background:none;flex:none}
+.sbtn{min-height:44px;border-radius:999px;border:1.5px solid var(--o);background:var(--pan);color:var(--o2);font-weight:600;padding:0 16px}
+.sbtn.f{background:var(--o);color:#fff}
+.sbtn:disabled{opacity:.45;cursor:default}
+.list{display:flex;flex-direction:column;gap:8px}
+.it{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:14px;padding:8px 8px 8px 12px}
+.it div{flex:1}.it b{display:block;font-weight:600;font-size:15px;overflow-wrap:anywhere}.it small{color:var(--mut);font-size:12px}
+.x{width:36px;height:36px;border-radius:10px;border:0;background:var(--bg);display:grid;place-items:center;flex:none}
+.x svg{width:16px;height:16px}
+h3{font-size:15px;font-weight:600;margin:20px 0 8px}
+h3:first-child{margin-top:4px}
+.env{background:var(--pan);border-radius:18px;padding:4px 14px;margin-bottom:14px;box-shadow:0 1px 0 var(--line)}
+.env label{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);min-height:46px}
+.env label:last-child{border-bottom:0}
+.rcp{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);min-height:56px;flex-wrap:wrap;padding:6px 0}
+.rcp b{flex:1;font-weight:500;font-size:14px;min-width:110px}
+.rcp .sbtn{min-height:38px;padding:0 14px}
+.env span{width:64px;flex:none;font-size:13px;color:var(--mut)}
+.env input{flex:1;border:0;background:none;font-size:15px;min-height:44px;outline:none;min-width:0}
+#wrap{position:relative;overflow:hidden}
+#host{width:600px;transform-origin:top left;border-radius:24px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.10);position:absolute;left:0;top:0}
+.samp{margin:10px 0 0;font-size:12px;color:var(--mut);text-align:center}
+.note{background:var(--soft);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--ink);margin-bottom:12px}
+.note:empty{display:none}
+.insp{position:fixed;left:0;right:0;bottom:0;max-height:62vh;overflow:auto;z-index:25;background:var(--pan);border-top:1px solid var(--line);border-radius:22px 22px 0 0;box-shadow:0 -14px 40px rgba(0,0,0,.18);padding:14px 14px 40px;transform:translateY(105%);transition:transform .25s}
+.insp.on{transform:none}
+.ih{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.ih b{flex:1;font-size:17px;font-weight:600}
+.empty{display:none}
+.ph{display:flex;align-items:center;gap:10px;border:1.5px dashed var(--line);border-radius:14px;padding:8px}
+.ph img{width:56px;height:56px;object-fit:cover;border-radius:10px;background:var(--soft);flex:none}
+.ph.ic img{object-fit:contain;background:none}
+.ph .nf{width:56px;height:56px;border-radius:10px;background:var(--soft);flex:none}
+.ph.drag{border-color:var(--o);background:var(--soft)}
+.ph .row{flex-wrap:wrap}
+.ph .sbtn{min-height:38px;padding:0 12px;font-size:14px}
+.itm{border:1.5px solid var(--line);border-radius:16px;padding:4px 12px 12px;margin-bottom:10px}
+.itm .ih b{font-size:14px;color:var(--mut);font-weight:500}
+.add{width:100%;margin-top:4px}
+.closeS{display:grid}
+</style>
+<header class="top">
+  <img src="logo-dermage.png" alt="dermage">
+  <button class="ib" id="bUndo" title="Desfazer (Ctrl+Z)" aria-label="Desfazer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+  <button class="ib" id="bIcons" title="Criar ícone" aria-label="Criar ícone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg></button>
+  <button class="btn" id="bInsert">Inserir no e-mail</button>
+</header>
+<nav class="nav" role="tablist"><button class="on" data-v="mail">E-mail</button><button data-v="tpl">Modelos</button><button data-v="blk">Blocos</button><button data-v="set">Ajustes</button></nav>
+<main>
+<section class="view on" id="v-mail">
+  <div class="note" id="envNote"></div>
+  <div class="env">
+    <div class="rcp"><span>Para</span><b id="rcpSum">Nenhum ainda</b><button class="sbtn f" id="bList">Lista</button></div>
+    <label><span>Assunto</span><input id="eSub"></label>
+    <label><span>Prévia</span><input id="ePre" placeholder="Frase ao lado do assunto"></label>
+  </div>
+  <div id="wrap"><div id="host"></div></div>
+  <p class="samp">Toque num bloco para editar. Toque numa área de foto para subir a imagem.</p>
+</section>
+<section class="view" id="v-tpl"><p class="hint">Escolha um ponto de partida. Os textos são de exemplo, troque pelos seus.</p><div class="chips" id="tplChips"></div><div id="tplList"></div></section>
+<section class="view" id="v-blk"><p class="hint">Toque para adicionar abaixo do bloco selecionado.</p><div class="blks" id="blkList"></div></section>
+<section class="view" id="v-set">
+  <h3>Rascunhos neste computador</h3>
+  <div class="row"><input class="inp" id="svName" placeholder="Nome do rascunho"><button class="sbtn f" id="bSave">Salvar</button></div>
+  <div class="list" id="lstR" style="margin-top:10px"></div>
+  <h3>Marca</h3>
+  <span class="lbl">Logo (PNG ou SVG, de preferência branco)</span>
+  <div class="row"><button class="sbtn f" id="logoUp">Subir logo</button><button class="sbtn" id="logoRm">Remover</button></div>
+  <span class="lbl">Cor principal</span>
+  <div class="row"><input type="color" class="sw" id="cP"><input class="inp" id="cPh" maxlength="7"></div>
+  <span class="lbl">Cor do texto</span>
+  <div class="row"><input type="color" class="sw" id="cI"><input class="inp" id="cIh" maxlength="7"></div>
+  <span class="lbl">Fundo em volta do e-mail</span>
+  <div class="row"><input type="color" class="sw" id="cB"><input class="inp" id="cBh" maxlength="7"></div>
+  <p class="hint" style="margin-top:14px">Quem recebe só vê a fonte Suncoast HUM se ela estiver instalada no computador; senão, os textos caem para Arial. Títulos marcados como "imagem" mantêm a fonte da marca em qualquer lugar.</p>
+  <button class="sbtn f" id="brandSave" style="width:100%">Usar esta marca como padrão</button>
+  <h3>Envio</h3>
+  <label class="row" style="gap:10px;align-items:flex-start;cursor:pointer"><input type="checkbox" id="asImg" style="width:22px;height:22px;margin:2px 0 0;accent-color:var(--o)"><span><b style="font-weight:600">Enviar tudo como imagem</b><br><small style="color:var(--mut)">O e-mail fica idêntico ao editor, com a fonte da marca em qualquer Outlook. Botões e links continuam clicáveis. Desligue para mandar como texto.</small></span></label>
+  <h3>Outros</h3>
+  <button class="sbtn" id="bHtml" style="width:100%">Baixar o HTML do e-mail</button>
+</section>
+</main>
+<aside class="insp" id="insp"></aside>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(40,20,8,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex}
+.box{background:var(--pan);color:var(--ink);border-radius:24px;width:min(860px,100%);max-height:92vh;overflow:auto;padding:22px}
+.box h2{font-size:24px;line-height:1.1;font-weight:600;margin:0 0 14px}
+.icg{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;max-height:360px;overflow:auto;padding:2px}
+.grid button{border:1.5px solid var(--line);background:var(--pan);border-radius:12px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;color:var(--mut)}
+.grid button svg{width:24px;height:24px;color:var(--ink)}
+.grid button.on{border-color:var(--o);background:var(--soft)}
+.prev{display:grid;place-items:center;background:repeating-conic-gradient(var(--bg) 0 25%,var(--pan) 0 50%) 0 0/16px 16px;border-radius:18px;height:180px}
+.prev img{width:112px;height:112px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--pan);padding:0 14px;font-size:14px}
+.seg button.on{border-color:var(--o);background:var(--soft);color:var(--o2);font-weight:600}
+.dots{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.dots button{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);padding:0}
+.dots button.on{outline:2px solid var(--o);outline-offset:2px}
+.dots input{width:36px;height:36px;border:0;padding:0;background:none}
+.lib{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.lib button{width:52px;height:52px;border:1.5px solid var(--line);border-radius:12px;background:var(--pan);padding:6px}
+.lib img{width:100%;height:100%;object-fit:contain}
+.foot{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(calc(100% + 40px));visibility:hidden;background:var(--ink);color:var(--pan);padding:12px 18px;border-radius:18px;font-size:14px;z-index:60;transition:transform .25s;max-width:92vw;text-align:center}
+.toast.on{transform:translateX(-50%);visibility:visible}
+#pasteArea{border:1.5px solid var(--line);border-radius:14px;max-height:50vh;overflow:auto;background:#fff;color:#222}
+@media(max-width:760px){.icg{grid-template-columns:1fr}.box{padding:16px}}
+</style>
+<div class="modal" id="mIcon" role="dialog" aria-modal="true" aria-labelledby="icT">
+  <div class="box">
+    <h2 id="icT">Criador de ícones</h2>
+    <div class="icg">
+      <div>
+        <input class="inp" id="icQ" placeholder="Buscar: presente, calendário, gota…">
+        <div class="grid" id="icGrid" style="margin-top:10px"></div>
+        <span class="lbl">Ou use uma letra ou número (deixe vazio para usar o desenho)</span>
+        <input class="inp" id="icTxt" maxlength="3" placeholder="Ex.: 1, A, %">
+        <span class="lbl">Ícones salvos da equipe</span>
+        <div class="lib" id="icLib"><small style="color:var(--mut)">Nenhum ainda.</small></div>
+      </div>
+      <div>
+        <div class="prev"><img id="icPrev" alt="Prévia do ícone"></div>
+        <span class="lbl">Forma</span>
+        <div class="seg" id="icShape"><button data-v="circle">Círculo</button><button data-v="square">Quadrado</button><button data-v="none">Sem fundo</button></div>
+        <span class="lbl">Cor do fundo</span>
+        <div class="dots" id="icBg"></div>
+        <span class="lbl">Cor do desenho</span>
+        <div class="dots" id="icFg"></div>
+        <span class="lbl">Traço</span>
+        <div class="seg" id="icW"><button data-v="1.5">Fino</button><button data-v="2">Médio</button><button data-v="2.6">Grosso</button></div>
+      </div>
+    </div>
+    <div class="foot">
+      <button class="sbtn" data-ic="close">Fechar</button>
+      <button class="sbtn" data-ic="png">Baixar PNG</button>
+      <button class="sbtn" data-ic="lib">Salvar na equipe</button>
+      <button class="sbtn f" data-ic="use" id="icUse">Usar no e-mail</button>
+    </div>
+  </div>
+</div>
+<style>
+.lg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+#lsIn{min-height:150px}
+.cnt{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cnt b{font-size:34px;line-height:1;font-weight:600;color:var(--o2)}
+.cnt span{flex:1}
+.doms{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.doms span{background:var(--soft);color:var(--o2);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:500}
+.emails{max-height:210px;overflow:auto;border:1.5px solid var(--line);border-radius:14px;margin-top:8px}
+.emails div{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 12px;border-bottom:1px solid var(--line);font-size:14px}
+.emails div span{flex:1;overflow-wrap:anywhere}
+.emails div:last-child{border-bottom:0}
+.emails .x{width:30px;height:30px}
+.lot{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:8px 8px 8px 12px;margin-top:8px;font-size:14px}
+.lot span{flex:1}
+.lot .sbtn{min-height:36px;font-size:14px}
+@media(max-width:760px){.lg{grid-template-columns:1fr}}
+</style>
+<div class="modal" id="mList" role="dialog" aria-modal="true" aria-labelledby="lsT">
+  <div class="box">
+    <h2 id="lsT">Lista de destinatários</h2>
+    <div class="lg">
+      <div>
+        <label class="lbl" for="lsIn" style="margin-top:0">Cole os e-mails: coluna do Excel, lista do Outlook, separados por vírgula, ponto e vírgula ou linha</label>
+        <textarea class="inp" id="lsIn" placeholder="ana@dermage.com.br; bruno@dermage.com.br&#10;Carla Dias &lt;carla@dermage.com.br&gt;"></textarea>
+        <div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="sbtn f" id="lsAdd">Adicionar à lista</button><button class="sbtn" id="lsFile">Importar CSV ou TXT</button></div>
+        <p class="hint" id="lsMsg" role="status"></p>
+        <h3>Listas salvas</h3>
+        <div class="list" id="lsSaved"><p class="hint">Nenhuma ainda.</p></div>
+        <span class="lbl">Salvar a lista atual</span>
+        <div class="row"><input class="inp" id="lsName" placeholder="Ex.: Todos da sede"><button class="sbtn" id="lsSave">Salvar</button></div>
+      </div>
+      <div>
+        <div class="cnt"><b id="lsCount">0</b><span>destinatários</span><button class="sbtn" id="lsClear">Limpar</button></div>
+        <div class="doms" id="lsDoms"></div>
+        <input class="inp" id="lsQ" placeholder="Buscar na lista">
+        <div class="emails" id="lsList"></div>
+        <span class="lbl">Como enviar</span>
+        <div class="seg" id="lsMode"><button data-v="bcc">Cópia oculta (Cco)</button><button data-v="to">No campo Para</button></div>
+        <p class="hint" style="margin:6px 0 0">Com Cco ninguém vê os outros endereços e não existe "responder a todos".</p>
+        <label class="lbl" for="lsBatch" hidden>Pessoas por mensagem</label>
+        <input class="inp" id="lsBatch" type="number" min="1" max="500" inputmode="numeric" hidden>
+        <p class="hint" style="margin:6px 0 0">O Microsoft 365 aceita até 500 destinatários por mensagem. O botão Inserir coloca a lista direto no Outlook.</p>
+        <div id="lsLots"></div>
+      </div>
+    </div>
+    <div class="foot"><button class="sbtn f" id="lsDone">Pronto</button></div>
+  </div>
+</div>
+<div class="modal" id="mAsk" role="dialog" aria-modal="true" aria-labelledby="askT">
+  <div class="box" style="width:min(460px,100%)">
+    <h2 id="askT"></h2><p id="askP" style="margin:0;color:var(--mut)"></p>
+    <div id="askX"></div>
+    <div class="foot"><button class="sbtn" id="askNo">Cancelar</button><button class="sbtn f" id="askYes">Confirmar</button></div>
+  </div>
+</div>
+<div class="modal" id="mPaste" role="dialog" aria-modal="true" aria-labelledby="pT">
+  <div class="box" style="width:min(720px,100%)">
+    <h2 id="pT">Copie o e-mail abaixo</h2>
+    <p style="margin:0 0 12px;color:var(--mut)">O navegador não deixou copiar automaticamente. Clique dentro da caixa, aperte Ctrl+A e depois Ctrl+C (no Mac, Cmd). Depois cole numa mensagem nova do Outlook.</p>
+    <div id="pasteArea" contenteditable="true"></div>
+    <div class="foot"><button class="sbtn f" id="pClose">Pronto</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="file" hidden>
+
+<script>
+{
+/* ---------- utilidades ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const hex=h=>/^#[0-9a-f]{6}$/i.test(h||'');
+function mix(a,b,t){const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3600)}
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('img'));i.src=src});
+const safeUrl=u=>/^(https:\/\/[^\s]+\.[^\s]+|mailto:[^\s]+@[^\s]+)$/i.test((u||'').trim())?u.trim():'';
+
+/* ---------- ícones (traço 24x24) ---------- */
+const C=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;
+const R=(x,y,w,h,r)=>`M${x+r} ${y}h${w-2*r}a${r} ${r} 0 0 1 ${r} ${r}v${h-2*r}a${r} ${r} 0 0 1 ${-r} ${r}h${-(w-2*r)}a${r} ${r} 0 0 1 ${-r} ${-r}v${-(h-2*r)}a${r} ${r} 0 0 1 ${r} ${-r}z`;
+const ICONS={
+ check:['check','M20 6 9 17l-5-5'],
+ calendar:['calendário',R(3,4,18,18,2),'M16 2v4M8 2v4M3 10h18'],
+ clock:['relógio',C(12,12,10),'M12 6v6l4 2'],
+ pin:['local','M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z',C(12,10,3)],
+ mail:['e-mail',R(2,4,20,16,2),'m22 7-10 6L2 7'],
+ star:['estrela','M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'],
+ heart:['coração','M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z'],
+ info:['informação',C(12,12,10),'M12 16v-4M12 8h.01'],
+ alert:['atenção','M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z','M12 9v4M12 17h.01'],
+ users:['equipe','M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2',C(9,7,4),'M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75'],
+ user:['pessoa','M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2',C(12,7,4)],
+ gift:['presente',R(3,8,18,4,1),'M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7','M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5'],
+ megaphone:['anúncio','m3 11 18-5v12L3 14v-3z','M11.6 16.8a3 3 0 1 1-5.8-1.6'],
+ bell:['aviso','M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9','M13.73 21a2 2 0 0 1-3.46 0'],
+ trophy:['troféu','M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16','M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22','M18 2H6v7a6 6 0 0 0 12 0V2Z'],
+ sparkles:['brilho','M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z','M19 3v4M21 5h-4M5 17v4M7 19H3'],
+ drop:['gota','M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z'],
+ sun:['sol',C(12,12,4),'M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41'],
+ leaf:['folha','M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z','M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12'],
+ flask:['laboratório','M9 3h6M10 3v6.5L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9.5V3','M7 15h10'],
+ bag:['sacola','M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z','M3 6h18M16 10a4 4 0 0 1-8 0'],
+ box:['caixa','M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z','M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12'],
+ truck:['entrega','M1 3h15v13H1zM16 8h4l3 3v5h-7V8z',C(5.5,18.5,2.5),C(18.5,18.5,2.5)],
+ store:['loja','M3 9 4.5 4h15L21 9','M3 9a3 3 0 0 0 6 0a3 3 0 0 0 6 0a3 3 0 0 0 6 0','M5 12v8h14v-8','M10 20v-5h4v5'],
+ percent:['desconto','M19 5 5 19',C(6.5,6.5,2.5),C(17.5,17.5,2.5)],
+ cake:['aniversário','M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8','M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1','M2 21h20M7 8v3M12 8v3M17 8v3M7 4h.01M12 4h.01M17 4h.01'],
+ coffee:['café','M18 8h1a4 4 0 0 1 0 8h-1','M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z','M6 1v3M10 1v3M14 1v3'],
+ book:['treinamento','M4 19.5A2.5 2.5 0 0 1 6.5 17H20','M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z'],
+ grad:['formação','M22 10 12 5 2 10l10 5 10-5z','M6 12v5c3 3 9 3 12 0v-5'],
+ chart:['resultados','M3 3v18h18','M18 17V9M13 17V5M8 17v-3'],
+ target:['meta',C(12,12,10),C(12,12,6),C(12,12,2)],
+ bulb:['ideia','M9 18h6M10 22h4','M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14'],
+ rocket:['lançamento','M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z','M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z','M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5'],
+ shield:['segurança','M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'],
+ chat:['conversa','M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'],
+ phone:['telefone','M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z'],
+ link:['link','M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71','M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'],
+ camera:['foto','M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z',C(12,13,4)],
+ play:['vídeo',C(12,12,10),'M10 8l6 4-6 4z'],
+ building:['empresa',R(4,2,16,20,2),'M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01'],
+ home:['casa','M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z','M9 22V12h6v10'],
+ globe:['mundo',C(12,12,10),'M2 12h20','M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'],
+ plane:['viagem','M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z'],
+ thumb:['curtir','M7 10v12','M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z'],
+ smile:['sorriso',C(12,12,10),'M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01'],
+ arrow:['seta','M5 12h14M12 5l7 7-7 7']
+};
+const svgI=(k,sw=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${(ICONS[k]||ICONS.star).slice(1).map(d=>`<path d="${d}"/>`).join('')}</svg>`;
+
+/* ---------- estado ---------- */
+const DEF_BRAND={primary:'#FF881B',ink:'#2B2420',page:'#F3F3F3',logo:'logo-dermage.png'};
+let teamBrand=null;
+const colOf=(t,b)=>({P:b.primary,S:'#F2F2F2',I:b.ink,W:'#FFFFFF'}[t]||(hex(t)?t:b.primary));
+const IC=(k,o={})=>({k,shape:'circle',bg:'W',fg:'P',w:2,txt:'',...o});
+const B=(type,o={})=>({id:uid(),type,...clone(DEFAULTS[type]),...o});
+const DEFAULTS={
+ header:{tag:'Comunicado interno'},
+ hero:{img:'',ratio:'16:9'},
+ title:{kicker:'',title:'Título do comunicado',text:'Escreva aqui a mensagem principal.',asImg:'no'},
+ text:{text:'Escreva seu texto aqui. Use **negrito** para destacar.'},
+ bullets:{title:'',style:'dot',icon:IC('check',{bg:'P',fg:'W'}),items:[{t:'Primeiro ponto',d:''},{t:'Segundo ponto',d:''},{t:'Terceiro ponto',d:''}]},
+ iconlist:{cols:'3',items:[{icon:IC('drop'),t:'Benefício',d:'Descrição curta.'},{icon:IC('leaf'),t:'Benefício',d:'Descrição curta.'},{icon:IC('sparkles'),t:'Benefício',d:'Descrição curta.'}]},
+ imagetext:{img:'',side:'left',title:'Título',text:'Texto ao lado da foto.',linkLabel:'',link:''},
+ gallery:{img1:'',img2:'',ratio:'1:1'},
+ people:{title:'',cols:'2',items:[{img:'',name:'Nome',role:'Cargo',note:''},{img:'',name:'Nome',role:'Cargo',note:''}]},
+ event:{day:'18',month:'dez',title:'Nome do evento',when:'Quinta, às 19h',where:'Local'},
+ callout:{style:'soft',icon:null,title:'',text:'Mensagem em destaque.'},
+ button:{label:'Saiba mais',url:'https://',align:'center'},
+ divider:{},
+ product:{img:'',line:'Linha',name:'Nome do produto',items:[{t:'Benefício principal'},{t:'Segundo benefício'},{t:'Terceiro benefício'}],date:'Nas lojas em 15/01'},
+ numbers:{title:'',items:[{n:'+32%',l:'em vendas no ano'},{n:'120',l:'lojas atendidas'},{n:'8',l:'países'}]},
+ steps:{title:'Como montar',items:[{img:'',t:'Primeira etapa',d:'Explique em uma ou duas linhas.'},{img:'',t:'Segunda etapa',d:'Explique em uma ou duas linhas.'},{img:'',t:'Terceira etapa',d:'Explique em uma ou duas linhas.'}]},
+ timeline:{title:'Cronograma',items:[{date:'08/01',t:'Treinamento das equipes',d:''},{date:'15/01',t:'Chegada às lojas',d:''},{date:'20/01',t:'Ativação nas redes',d:''}]},
+ video:{img:'',url:'https://',caption:'',label:'Assistir ao vídeo'},
+ contact:{title:'Dúvidas? Fale com',img:'',name:'Nome',role:'Cargo / área',email:'',phone:''},
+ beforeafter:{title:'',img1:'',l1:'Antes',img2:'',l2:'Depois',ratio:'4:5'},
+ links:{title:'Materiais',items:[{icon:IC('box'),t:'Presskit',d:'Fotos e textos oficiais',url:'https://'},{icon:IC('play'),t:'Vídeo de treinamento',d:'',url:'https://'}]},
+ faq:{title:'Perguntas frequentes',items:[{q:'Pergunta?',a:'Resposta curta e direta.'},{q:'Outra pergunta?',a:'Resposta curta e direta.'}]},
+ banner:{img:'',ratio:'16:9',url:''},
+ table:{title:'',head:'Loja | Horário | Responsável',rows:'Loja 1 | 10h às 22h | Nome\nLoja 2 | 9h às 21h | Nome'},
+ footer:{text:'Comunicação Interna Dermage · Dúvidas? Responda este e-mail.'}
+};
+const TPL={
+ lancamento:{n:'Lançamento de produto',k:'Produto',d:'Card do produto, cronograma, materiais e contato.',sub:'Chegou: nosso novo lançamento',pre:'Tudo o que você precisa saber para apresentar o produto.',b:()=>[
+  B('header',{tag:'Lançamento'}),B('hero'),
+  B('title',{kicker:'Novidade Dermage',title:'Nome do lançamento chega às lojas',text:'Apresente aqui o produto em duas ou três frases: para quem é, o que resolve e quando chega.',asImg:'yes'}),
+  B('product'),
+  B('timeline',{title:'Cronograma do lançamento'}),
+  B('links',{title:'Materiais para as lojas'}),
+  B('contact',{title:'Dúvidas sobre o lançamento?'}),
+  B('footer',{text:'Marketing e Produto Dermage · Dúvidas? Responda este e-mail.'})]},
+ boasvindas:{n:'Boas-vindas',k:'RH',d:'Novos colaboradores com foto, cargo e primeiros passos.',sub:'Boas-vindas aos novos talentos da Dermage',pre:'Conheça quem chegou ao time neste mês.',b:()=>[
+  B('header',{tag:'Gente & Gestão'}),B('hero'),
+  B('title',{kicker:'Novos talentos',title:'Chegou gente nova no time',text:'Neste mês recebemos pessoas incríveis. Dê um oi, chame para o café e ajude na integração.',asImg:'yes'}),
+  B('people',{title:'Quem chegou',items:[{img:'',name:'Mariana Souza',role:'Analista de Trade Marketing',note:'Rio de Janeiro'},{img:'',name:'Lucas Prado',role:'Coordenador de Produto',note:'São Paulo'}]}),
+  B('bullets',{title:'Primeiros passos',style:'check',items:[{t:'Acesse o portal de integração',d:'Login e senha chegam no seu e-mail pessoal.'},{t:'Agende a conversa com o RH',d:'30 minutos para tirar todas as dúvidas.'},{t:'Conheça a fábrica',d:'Visitas às quintas, às 10h.'}]}),
+  B('footer',{text:'Gente & Gestão Dermage · Dúvidas? Responda este e-mail.'})]},
+ aniversario:{n:'Aniversariantes do mês',k:'RH',d:'Grade de fotos redondas com nome, área e data.',sub:'Aniversariantes de dezembro',pre:'Bora dar os parabéns!',b:()=>[
+  B('header',{tag:'Gente & Gestão'}),
+  B('title',{kicker:'Dezembro',title:'Parabéns aos aniversariantes do mês',text:'Mande uma mensagem, passe na mesa ou leve um bolo. Vale tudo!',asImg:'yes'}),
+  B('people',{cols:'3',items:[{img:'',name:'Ana Lima',role:'Financeiro',note:'03/12'},{img:'',name:'Bruno Reis',role:'Logística',note:'09/12'},{img:'',name:'Carla Dias',role:'Marketing',note:'14/12'},{img:'',name:'Diego Alves',role:'Comercial',note:'20/12'},{img:'',name:'Elisa Rocha',role:'P&D',note:'22/12'},{img:'',name:'Felipe Nunes',role:'TI',note:'28/12'}]}),
+  B('callout',{icon:IC('cake',{bg:'P',fg:'W'}),title:'Comemoração coletiva',text:'Dia 19/12, às 16h, no refeitório.'}),
+  B('footer',{text:'Gente & Gestão Dermage'})]},
+ comunicado:{n:'Comunicado / aviso',k:'Geral',d:'Texto direto com destaque e lista de pontos.',sub:'Comunicado importante',pre:'Leia até o fim: há uma mudança que afeta sua rotina.',b:()=>[
+  B('header',{tag:'Aviso'}),
+  B('title',{title:'Mudança no horário de expediente',text:'A partir de **2 de janeiro**, o expediente passa a ser das 8h às 17h, com uma hora de almoço.'}),
+  B('callout',{style:'solid',icon:IC('alert',{bg:'W',fg:'P'}),title:'O que muda para você',text:'Ajuste suas reuniões recorrentes até 20/12.'}),
+  B('bullets',{title:'Pontos importantes',style:'num',items:[{t:'O ponto eletrônico será atualizado no dia 30/12',d:''},{t:'Lojas mantêm o horário atual',d:''},{t:'Dúvidas: fale com seu gestor ou com o RH',d:''}]}),
+  B('footer',{})]},
+ evento:{n:'Convite / evento',k:'Geral',d:'Capa, cartão de data e botão de confirmação.',sub:'Você está convidado: festa de fim de ano',pre:'Confirme sua presença até sexta.',b:()=>[
+  B('header',{tag:'Convite'}),B('hero',{ratio:'4:3'}),
+  B('title',{kicker:'Save the date',title:'Festa de fim de ano Dermage',text:'Uma noite para celebrar tudo o que construímos juntos este ano.',asImg:'yes'}),
+  B('event',{day:'19',month:'dez',title:'Festa de fim de ano',when:'Sexta-feira, às 19h',where:'Endereço do local'}),
+  B('bullets',{style:'icon',icon:IC('check',{bg:'P',fg:'W'}),items:[{t:'Traje esporte fino',d:''},{t:'Transporte saindo da sede às 18h15',d:''}]}),
+  B('button',{label:'Confirmar presença'}),B('footer',{})]},
+ news:{n:'Newsletter interna',k:'Geral',d:'Várias notícias curtas com fotos alternadas.',sub:'Dermage em movimento: as notícias do mês',pre:'Exportação, lançamentos e gente nova.',b:()=>[
+  B('header',{tag:'Newsletter'}),
+  B('title',{kicker:'Dezembro',title:'O que aconteceu na Dermage este mês',text:'Os principais destaques das áreas, em poucos minutos de leitura.',asImg:'yes'}),
+  B('imagetext',{title:'Primeira notícia',text:'Resumo em duas linhas.',linkLabel:'Ler mais',link:'https://'}),
+  B('imagetext',{side:'right',title:'Segunda notícia',text:'Resumo em duas linhas.',linkLabel:'Ler mais',link:'https://'}),
+  B('divider'),
+  B('bullets',{title:'Rápidas',style:'arrow',items:[{t:'Nota curta número um',d:''},{t:'Nota curta número dois',d:''},{t:'Nota curta número três',d:''}]}),
+  B('footer',{})]},
+ treinamento:{n:'Treinamento de loja',k:'Lojas',d:'Vídeo, passo a passo com fotos, materiais e contato.',sub:'Treinamento: nova vitrine de verão',pre:'Veja como montar, passo a passo.',b:()=>[
+  B('header',{tag:'Treinamento'}),
+  B('title',{kicker:'Visual merchandising',title:'Como montar a nova vitrine',text:'Siga as etapas abaixo e mande uma foto da vitrine pronta até sexta.',asImg:'yes'}),
+  B('video',{caption:'Vídeo de 3 minutos com a montagem completa'}),
+  B('steps',{title:'Passo a passo'}),
+  B('links',{title:'Materiais'}),
+  B('contact',{title:'Dúvidas na montagem?',role:'Visual merchandising'}),
+  B('footer',{text:'Branding Dermage'})]},
+ resultados:{n:'Resultados / retrospectiva',k:'Geral',d:'Grandes números, marcos do ano e destaques.',sub:'Dermage em números: nosso ano',pre:'O que conquistamos juntos.',b:()=>[
+  B('header',{tag:'Resultados'}),B('banner'),
+  B('title',{kicker:'Retrospectiva',title:'O que conquistamos juntos este ano',text:'Um resumo rápido dos números e dos momentos que marcaram o ano.',asImg:'yes'}),
+  B('numbers'),
+  B('timeline',{title:'Marcos do ano',items:[{date:'Mar',t:'Primeiro marco',d:''},{date:'Jul',t:'Segundo marco',d:''},{date:'Nov',t:'Terceiro marco',d:''}]}),
+  B('imagetext',{title:'Destaque do ano',text:'Conte em duas linhas o momento mais marcante.'}),
+  B('footer',{})]},
+ politica:{n:'Mudança de benefício / política',k:'RH',d:'Destaque, perguntas frequentes e quem procurar.',sub:'Novidade no seu benefício',pre:'O que muda, a partir de quando e quem procurar.',b:()=>[
+  B('header',{tag:'Gente & Gestão'}),
+  B('title',{title:'Mudança no benefício',text:'A partir de **1º de fevereiro**, explique aqui em uma ou duas frases o que muda.'}),
+  B('callout',{icon:IC('info',{bg:'P',fg:'W'}),title:'O que você precisa fazer',text:'Uma ação clara, com prazo.'}),
+  B('faq'),
+  B('contact',{title:'Ficou com dúvida? Fale com',role:'Gente & Gestão'}),
+  B('footer',{text:'Gente & Gestão Dermage'})]},
+ campanha:{n:'Campanha',k:'Marketing',d:'Banner do KV, vídeo, antes e depois e materiais.',sub:'Nova campanha no ar',pre:'Veja o filme e baixe os materiais.',b:()=>[
+  B('header',{tag:'Campanha'}),B('banner'),
+  B('title',{kicker:'No ar a partir de hoje',title:'Nome da campanha',text:'O conceito da campanha em duas frases.',asImg:'yes'}),
+  B('video',{caption:'Assista ao filme da campanha'}),
+  B('beforeafter',{title:'Na loja',l1:'Vitrine',l2:'Ponto de venda'}),
+  B('links',{title:'Materiais da campanha'}),
+  B('footer',{text:'Marketing Dermage'})]},
+ horarios:{n:'Horários / escala',k:'Geral',d:'Tabela simples com um aviso em destaque.',sub:'Horários de fim de ano',pre:'Confira o funcionamento da sua unidade.',b:()=>[
+  B('header',{tag:'Aviso'}),
+  B('title',{title:'Horários de fim de ano',text:'Confira o funcionamento de cada unidade entre 24/12 e 02/01.'}),
+  B('table',{head:'Unidade | 24/12 | 31/12 | 02/01',rows:'Sede | 8h às 12h | 8h às 12h | Normal\nFábrica | Fechada | Fechada | Normal\nLojas | Horário do shopping | Horário do shopping | Normal'}),
+  B('callout',{text:'Dúvidas sobre a sua escala? Fale com seu gestor.'}),
+  B('footer',{})]},
+ destaque:{n:'Destaque do mês',k:'Lojas',d:'Loja ou pessoa destaque, números e ranking.',sub:'Destaques de dezembro',pre:'Quem fez a diferença este mês.',b:()=>[
+  B('header',{tag:'Reconhecimento'}),B('hero',{ratio:'4:3'}),
+  B('title',{kicker:'Destaque do mês',title:'Loja do mês: Nome da loja',text:'Conte em duas frases o que a equipe fez de diferente.',asImg:'yes'}),
+  B('numbers',{items:[{n:'+18%',l:'acima da meta'},{n:'1º',l:'no ranking'},{n:'98%',l:'das missões feitas'}]}),
+  B('people',{title:'A equipe',cols:'3',items:[{img:'',name:'Nome',role:'Gerente',note:''},{img:'',name:'Nome',role:'Consultora',note:''},{img:'',name:'Nome',role:'Consultora',note:''}]}),
+  B('table',{title:'Ranking do mês',head:'Posição | Loja | Pontos',rows:'1º | Loja 1 | 980\n2º | Loja 2 | 940\n3º | Loja 3 | 910'}),
+  B('footer',{})]},
+ vitrines:{n:'Calendário de vitrines',k:'Lojas',d:'Trocas do mês em linha do tempo, KVs e materiais.',sub:'Calendário de vitrines de janeiro',pre:'Datas de troca e materiais de montagem.',b:()=>[
+  B('header',{tag:'Visual merchandising'}),
+  B('title',{kicker:'Janeiro',title:'Calendário de vitrines',text:'Confira as datas de cada troca e baixe o material de montagem.',asImg:'yes'}),
+  B('timeline',{title:'Trocas do mês',items:[{date:'02/01',t:'Vitrine de verão',d:'Retirar a vitrine de Natal até 01/01.'},{date:'15/01',t:'Lançamento',d:'Montagem do display no ponto de venda.'},{date:'29/01',t:'Liquidação',d:'Adesivos e faixas.'}]}),
+  B('gallery',{ratio:'4:5'}),
+  B('links',{title:'Material de montagem',items:[{icon:IC('book'),t:'Guia de montagem (PDF)',d:'',url:'https://'},{icon:IC('camera'),t:'Fotos de referência',d:'',url:'https://'}]}),
+  B('contact',{title:'Dúvidas na montagem?',role:'Visual merchandising'}),
+  B('footer',{text:'Branding Dermage'})]},
+ carta:{n:'Carta da diretoria',k:'Geral',d:'Mensagem mais longa com foto e assinatura.',sub:'Uma mensagem para todo o time',pre:'Uma palavra da diretoria sobre o nosso ano.',b:()=>[
+  B('header',{tag:'Mensagem da diretoria'}),B('hero',{ratio:'16:9'}),
+  B('title',{title:'Obrigado por este ano',text:'',asImg:'yes'}),
+  B('text',{text:'Primeiro parágrafo: abra com o que o time conquistou.\n\nSegundo parágrafo: um momento difícil e como foi superado.\n\nTerceiro parágrafo: o que vem pela frente e um **agradecimento**.'}),
+  B('contact',{title:'',name:'Nome do diretor',role:'Cargo'}),
+  B('footer',{})]},
+ mundo:{n:'Dermage no mundo',k:'Exportação',d:'Novo país com banner, números, fotos e cronograma.',sub:'A Dermage chegou a um novo país',pre:'Conheça o novo mercado e os próximos passos.',b:()=>[
+  B('header',{tag:'Internacional'}),B('banner'),
+  B('title',{kicker:'Novo mercado',title:'Dermage agora no País',text:'Conte em duas frases como foi a chegada e por que esse mercado é importante.',asImg:'yes'}),
+  B('numbers',{items:[{n:'25',l:'pontos de venda'},{n:'12',l:'produtos no portfólio'},{n:'3',l:'cidades'}]}),
+  B('gallery',{ratio:'4:3'}),
+  B('timeline',{title:'Próximos passos',items:[{date:'Jan',t:'Treinamento do distribuidor',d:''},{date:'Fev',t:'Chegada às farmácias',d:''},{date:'Mar',t:'Campanha local',d:''}]}),
+  B('footer',{})]},
+ movimentacoes:{n:'Movimentações',k:'RH',d:'Promoções e mudanças de área com foto e cargo novo.',sub:'Movimentações do mês',pre:'Promoções e novas posições no time.',b:()=>[
+  B('header',{tag:'Gente & Gestão'}),
+  B('title',{kicker:'Dezembro',title:'Novas posições no time',text:'Parabéns a quem assumiu novos desafios este mês.',asImg:'yes'}),
+  B('people',{items:[{img:'',name:'Nome',role:'Agora: Coordenadora de Trade',note:'Antes: Analista'},{img:'',name:'Nome',role:'Agora: Gerente Regional',note:'Antes: Gerente de loja'}]}),
+  B('callout',{icon:IC('heart',{bg:'P',fg:'W'}),text:'Mande uma mensagem de parabéns para quem mudou de cargo!'}),
+  B('footer',{text:'Gente & Gestão Dermage'})]},
+ midia:{n:'Saiu na mídia',k:'Marketing',d:'Matérias, posts e prêmios com imagem e link.',sub:'A Dermage saiu na mídia',pre:'Matérias, posts e prêmios do mês.',b:()=>[
+  B('header',{tag:'Na mídia'}),
+  B('title',{kicker:'Clipping de dezembro',title:'Onde a Dermage apareceu este mês',text:'',asImg:'yes'}),
+  B('imagetext',{title:'Nome do veículo',text:'Resumo da matéria em uma ou duas linhas.',linkLabel:'Ler a matéria',link:'https://'}),
+  B('imagetext',{side:'right',title:'Post de influenciadora',text:'Quem postou e o alcance.',linkLabel:'Ver o post',link:'https://'}),
+  B('links',{title:'Outras menções',items:[{icon:IC('trophy'),t:'Prêmio ou ranking',d:'Veículo',url:'https://'},{icon:IC('megaphone'),t:'Outra matéria',d:'Veículo',url:'https://'}]}),
+  B('footer',{text:'Marketing Dermage'})]},
+ pesquisa:{n:'Pesquisa / ação interna',k:'Geral',d:'Convite com prazo em destaque e botão grande.',sub:'Sua opinião importa: responda até sexta',pre:'Leva 5 minutos e é anônimo.',b:()=>[
+  B('header',{tag:'Pesquisa'}),
+  B('title',{title:'Queremos ouvir você',text:'Responda à pesquisa de clima. Leva **5 minutos** e as respostas são anônimas.',asImg:'yes'}),
+  B('event',{day:'12',month:'dez',title:'Prazo para responder',when:'Até sexta-feira, às 18h',where:'Pelo celular ou computador'}),
+  B('button',{label:'Responder agora'}),
+  B('callout',{icon:IC('shield',{bg:'P',fg:'W'}),text:'Ninguém da empresa vê respostas individuais.'}),
+  B('footer',{text:'Gente & Gestão Dermage'})]},
+ sistema:{n:'Aviso de sistema',k:'TI',d:'O que para, quando volta e quem procurar.',sub:'Aviso: sistema fora do ar no sábado',pre:'Programe-se: o acesso fica indisponível por algumas horas.',b:()=>[
+  B('header',{tag:'TI'}),
+  B('title',{title:'Manutenção no sistema',text:'O sistema ficará fora do ar para uma atualização.'}),
+  B('callout',{style:'solid',icon:IC('alert',{bg:'W',fg:'P'}),title:'O que para',text:'Lista dos sistemas afetados.'}),
+  B('table',{head:'Início | Fim previsto',rows:'Sábado, 22h | Domingo, 6h'}),
+  B('contact',{title:'Problemas depois da volta?',name:'Suporte de TI',role:'Atendimento',email:'',phone:'Ramal 0000'}),
+  B('footer',{})]},
+ feirinha:{n:'Feirinha',k:'Geral',d:'Venda no escritório: data, ofertas, como pagar.',sub:'Feirinha Dermage: produtos com desconto para o time',pre:'Data, local, ofertas e formas de pagamento.',b:()=>[
+  B('header',{tag:'Feirinha'}),B('hero',{ratio:'16:9'}),
+  B('title',{kicker:'Exclusivo para colaboradores',title:'Feirinha Dermage',text:'Produtos Dermage com preço especial para o time. Aproveite para garantir seus favoritos e os presentes de fim de ano.',asImg:'yes'}),
+  B('event',{day:'18',month:'dez',title:'Feirinha Dermage',when:'Quinta-feira, das 11h às 16h',where:'Refeitório da sede'}),
+  B('iconlist',{items:[{icon:IC('percent',{bg:'P',fg:'W'}),t:'Até 50% off',d:'Em toda a linha.'},{icon:IC('gift',{bg:'P',fg:'W'}),t:'Kits de presente',d:'Montados para o fim de ano.'},{icon:IC('bag',{bg:'P',fg:'W'}),t:'Lançamentos',d:'Novidades antes das lojas.'}]}),
+  B('table',{title:'Algumas ofertas',head:'Produto | De | Por',rows:'Produto 1 | R$ 00,00 | R$ 00,00\nProduto 2 | R$ 00,00 | R$ 00,00\nKit presente | R$ 00,00 | R$ 00,00'}),
+  B('bullets',{title:'Como funciona',style:'check',items:[{t:'Pagamento no Pix, débito ou crédito',d:''},{t:'Limite de 5 unidades por produto, por pessoa',d:''},{t:'Leve sua sacola',d:''}]}),
+  B('callout',{icon:IC('clock',{bg:'P',fg:'W'}),title:'Chegue cedo',text:'O estoque é limitado e alguns itens costumam acabar no primeiro horário.'}),
+  B('footer',{})]},
+ geladeira:{n:'Uso da geladeira',k:'Convivência',d:'Combinados da copa e dia de limpeza.',sub:'Combinados da geladeira',pre:'Toda sexta a geladeira é esvaziada. Veja como identificar o seu.',b:()=>[
+  B('header',{tag:'Convivência'}),
+  B('title',{kicker:'Copa',title:'Combinados da geladeira',text:'A geladeira é de todos, então vale cuidar dela juntos. Confira os combinados:',asImg:'yes'}),
+  B('bullets',{style:'icon',icon:IC('check',{bg:'P',fg:'W'}),items:[{t:'Identifique com nome e data',d:'Use a etiqueta que fica ao lado da geladeira.'},{t:'Feche bem potes e garrafas',d:'Evita vazamento e cheiro.'},{t:'Pegue só o que é seu',d:'Na dúvida, pergunte antes.'},{t:'Marmitas saem no fim do dia',d:'A geladeira não é armário: leve tudo para casa.'}]}),
+  B('event',{day:'Sex',month:'toda semana',title:'Limpeza da geladeira',when:'Às 16h',where:'Copa da sede'}),
+  B('callout',{style:'solid',icon:IC('alert',{bg:'W',fg:'P'}),title:'Sem nome, vai para o descarte',text:'Na limpeza de sexta, tudo o que estiver sem identificação ou vencido é descartado.'}),
+  B('footer',{text:'Facilities Dermage'})]},
+ convivencia:{n:'Regras de convivência',k:'Convivência',d:'Combinados do escritório com ícones e contato do RH.',sub:'Nossos combinados de convivência',pre:'Pequenos cuidados que deixam o dia a dia melhor para todos.',b:()=>[
+  B('header',{tag:'Convivência'}),B('hero',{ratio:'16:9'}),
+  B('title',{kicker:'Escritório',title:'Nossos combinados',text:'Pequenos cuidados que deixam o dia a dia melhor para todo mundo.',asImg:'yes'}),
+  B('iconlist',{cols:'2',items:[{icon:IC('chat',{bg:'P',fg:'W'}),t:'Fale baixo',d:'Conversas longas, só nas salas ou na copa.'},{icon:IC('phone',{bg:'P',fg:'W'}),t:'Ligações nas salas',d:'Reuniões e chamadas de vídeo fora das baias.'},{icon:IC('box',{bg:'P',fg:'W'}),t:'Mesa em ordem',d:'Ao sair, deixe a estação livre e organizada.'},{icon:IC('coffee',{bg:'P',fg:'W'}),t:'Copa limpa',d:'Lavou, secou, guardou.'},{icon:IC('clock',{bg:'P',fg:'W'}),t:'Pontualidade',d:'Reuniões começam e terminam no horário.'},{icon:IC('heart',{bg:'P',fg:'W'}),t:'Respeito sempre',d:'Com colegas, prestadores e visitantes.'}]}),
+  B('callout',{icon:IC('info',{bg:'P',fg:'W'}),title:'Algo te incomodou?',text:'Converse com a pessoa com gentileza ou procure o RH. A gente resolve junto.'}),
+  B('contact',{title:'',name:'Gente & Gestão',role:'Fale com a gente',email:'',phone:'Ramal 0000'}),
+  B('footer',{text:'Gente & Gestão Dermage'})]},
+ banheiro:{n:'Uso do banheiro',k:'Convivência',d:'Cuidados com o banheiro e quem avisar se faltar algo.',sub:'Banheiro limpo é cuidado com todo mundo',pre:'Alguns lembretes rápidos e quem avisar se faltar algo.',b:()=>[
+  B('header',{tag:'Convivência'}),
+  B('title',{kicker:'Lembrete',title:'Banheiro limpo é cuidado com todo mundo',text:'O próximo a usar pode ser você. Alguns cuidados rápidos:',asImg:'yes'}),
+  B('bullets',{style:'check',items:[{t:'Dê descarga e confira antes de sair',d:''},{t:'Papel e absorvente no lixo, nunca no vaso',d:''},{t:'Deixe a pia seca depois de usar',d:'Vale também depois de escovar os dentes.'},{t:'Feche a torneira e apague a luz',d:''}]}),
+  B('callout',{icon:IC('drop',{bg:'P',fg:'W'}),title:'Faltou papel ou sabonete?',text:'Avise a equipe de limpeza na hora, pelo ramal abaixo.'}),
+  B('contact',{title:'',name:'Equipe de limpeza',role:'Facilities',email:'',phone:'Ramal 0000'}),
+  B('footer',{text:'Facilities Dermage'})]},
+ tempocasa:{n:'Tempo de casa (para a pessoa)',k:'RH',d:'Parabéns individual no dia em que a pessoa completa anos de Dermage.',sub:'Feliz 3 anos de Dermage!',pre:'Hoje é dia de comemorar a sua história com a gente.',b:()=>[
+  B('header',{tag:'Tempo de casa'}),B('hero',{ratio:'16:9'}),
+  B('title',{kicker:'Parabéns, Nome!',title:'3 anos de Dermage',text:'Hoje você completa **3 anos** com a gente. Obrigado por cada projeto, cada ideia e cada dia de dedicação. A Dermage é feita de pessoas como você.',asImg:'yes'}),
+  B('numbers',{items:[{n:'3',l:'anos de casa'},{n:'1.096',l:'dias juntos'}]}),
+  B('callout',{icon:IC('heart',{bg:'P',fg:'W'}),title:'Que venham muitos outros',text:'Um abraço de todo o time Dermage.'}),
+  B('footer',{text:'Gente & Gestão Dermage'})]},
+ tempocasames:{n:'Tempo de casa do mês',k:'RH',d:'Quem completa 1 ano ou mais de Dermage no mês, para todo o time.',sub:'Tempo de casa: quem comemora em dezembro',pre:'Parabéns a quem completa mais um ano de Dermage.',b:()=>[
+  B('header',{tag:'Gente & Gestão'}),
+  B('title',{kicker:'Dezembro',title:'Quem completa mais um ano de Dermage',text:'Celebramos as pessoas que constroem a nossa história. Mande uma mensagem de parabéns!',asImg:'yes'}),
+  B('people',{cols:'3',items:[{img:'',name:'Nome',role:'Área',note:'1 ano'},{img:'',name:'Nome',role:'Área',note:'3 anos'},{img:'',name:'Nome',role:'Área',note:'5 anos'},{img:'',name:'Nome',role:'Área',note:'8 anos'},{img:'',name:'Nome',role:'Área',note:'10 anos'},{img:'',name:'Nome',role:'Área',note:'12 anos'}]}),
+  B('callout',{icon:IC('trophy',{bg:'P',fg:'W'}),title:'Obrigado por fazerem parte',text:'Cada ano de vocês está em cada produto que chega às lojas.'}),
+  B('footer',{text:'Gente & Gestão Dermage'})]},
+ branco:{n:'Em branco',k:'Livre',d:'Só cabeçalho e rodapé. Monte com os blocos.',sub:'',pre:'',b:()=>[B('header'),B('title'),B('footer')]}
+};
+const NAMES={header:'Cabeçalho',hero:'Foto de capa',banner:'Banner de campanha',title:'Título',text:'Texto',bullets:'Bullets',iconlist:'Ícones com texto',numbers:'Grandes números',product:'Card de produto',imagetext:'Foto + texto',gallery:'Duas fotos',beforeafter:'Antes e depois',video:'Vídeo',steps:'Passo a passo',timeline:'Linha do tempo',event:'Data / evento',people:'Pessoas',contact:'Fale com',callout:'Destaque',faq:'Perguntas frequentes',table:'Tabela',links:'Links e materiais',button:'Botão',divider:'Divisor',footer:'Rodapé'};
+const BLKICON={banner:'sparkles',numbers:'chart',product:'bag',beforeafter:'camera',video:'play',steps:'target',timeline:'clock',contact:'phone',faq:'chat',table:'calendar',links:'link',header:'home',hero:'camera',title:'megaphone',text:'book',bullets:'check',iconlist:'sparkles',imagetext:'camera',gallery:'camera',people:'users',event:'calendar',callout:'star',button:'arrow',divider:'arrow',footer:'mail'};
+function newDoc(key){const t=TPL[key];return {id:null,name:'',to:'',rcp:[],mode:'bcc',batch:450,subject:t.sub,pre:t.pre,brand:clone(teamBrand||DEF_BRAND),blocks:t.b()}}
+let S=null,sel=-1,dirty=false;
+try{const d=JSON.parse(localStorage.getItem('dmg-mail')||'null');if(d&&d.blocks)S=d}catch(e){}
+if(S&&S.brand){if(['#FFF1E4','#FBEDE3'].includes(S.brand.page))S.brand.page='#F3F3F3';if(S.brand.primary==='#F26522'){S.brand.primary=DEF_BRAND.primary;S.brand.page=DEF_BRAND.page}if(!S.brand.logo)S.brand.logo=DEF_BRAND.logo}
+const hadLocal=!!S;
+if(!S)S=newDoc('lancamento');
+if(!Array.isArray(S.rcp))S.rcp=[];if(!S.mode)S.mode='bcc';if(!S.batch)S.batch=450;
+
+/* ---------- histórico ---------- */
+const hist=[];
+function snap(){hist.push(JSON.stringify(S));if(hist.length>60)hist.shift()}
+function undo(){const h=hist.pop();if(!h)return toast('Nada para desfazer');S=JSON.parse(h);sel=Math.min(sel,S.blocks.length-1);full()}
+let st;function persist(){dirty=true;clearTimeout(st);st=setTimeout(()=>{const raw=JSON.stringify(S);try{localStorage.setItem('dmg-mail',raw)}catch(e){try{localStorage.setItem('dmg-mail',raw.replace(/"data:image\/(jpeg|png)[^"]*"/g,'""'))}catch(e2){}}},700)}
+
+/* ---------- renderização do e-mail ---------- */
+const RAT={'3:1':3,'16:9':16/9,'4:3':4/3,'1:1':1,'3:4':3/4,'4:5':.8};
+function fmt(t,ink){return esc(t).replace(/\*\*(.+?)\*\*/g,`<strong style="color:${ink};font-weight:600">$1</strong>`).split(/\n{2,}/).map(p=>p.replace(/\n/g,'<br>')).join('<br><br>')}
+function renderEmail(D,mode){
+ const ex=mode==='export',b=D.brand,P=b.primary,Pd=P,I=b.ink,M=mix(b.ink,'#ffffff',.38),Sf='#F4F4F4',L='#E6E6E6',imgs=[];
+ const F="'Suncoast HUM',Arial,Helvetica,sans-serif",F2="'Suncoast HUM',Arial,Helvetica,sans-serif";
+ const T=(inner,pad)=>`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr><td style="padding:${pad};font-family:${F};color:${I}">${inner}</td></tr></table>`;
+ const reg=o=>{imgs.push(o);return '__IMG_'+(imgs.length-1)+'__'};
+ const photo=(src,w,h,r,path,circle,bg)=>{
+  if(!src)return ex?'':`<div data-f="${path}" style="width:100%;max-width:${w}px;${h?`aspect-ratio:${w}/${h};`:`height:${Math.round(w*.56)}px;`}border-radius:${circle?'50%':r+'px'};background:${Sf};border:2px dashed ${L};display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:${P};font:500 14px ${F};cursor:pointer;margin:0 auto"><span style="font-size:28px;line-height:1">+</span>${w>120?'Subir foto':''}</div>`;
+  if(!ex)return `<img src="${esc(src)}" data-f="${path}" alt="" style="display:block;width:100%;max-width:${w}px;height:auto;${h?`aspect-ratio:${w}/${h};object-fit:cover;`:''}border-radius:${circle?'50%':r+'px'};margin:0 auto">`;
+  return `<img src="${reg({src,w,h,r,circle,bg,kind:'photo'})}" width="${w}"${h?` height="${h}"`:''} alt="" style="display:block;width:100%;max-width:${w}px;height:auto;border:0;outline:none;border-radius:${circle?w/2:r}px;margin:0 auto">`};
+ const icon=(ic,s,path)=>{if(!ic||!ic.src)return ex?'':`<div ${path?`data-ic="${path}"`:''} style="width:${s}px;height:${s}px;border-radius:50%;border:2px dashed ${L}"></div>`;
+  const src=ex?reg({src:ic.src,w:s,kind:'png'}):esc(ic.src);return `<img src="${src}" width="${s}" height="${s}" alt="" style="display:block;width:${s}px;height:${s}px;border:0">`};
+ const cols=(cells,gap)=>`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${cells.map((c,i)=>`<td class="col" valign="top" width="${Math.floor(100/cells.length)}%" style="width:${Math.floor(100/cells.length)}%;padding:${i?`0 0 0 ${gap/2}px`:`0 ${gap/2}px 0 0`};${i&&i<cells.length-1?`padding:0 ${gap/2}px;`:''}">${c}</td>`).join('')}</tr></table>`;
+ const grid=(arr,n,gap,fn)=>{let o='';for(let i=0;i<arr.length;i+=n){const row=[];for(let j=0;j<n;j++){const k=i+j;row.push(k<arr.length?fn(arr[k],k):'')}o+=`<tr><td style="padding-bottom:${gap}px">${cols(row,gap)}</td></tr>`}return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${o}</table>`};
+ const H2=t=>`<h2 style="margin:0 0 14px;font-family:${F};font-weight:500;font-size:20px;line-height:26px;color:${I}">${esc(t)}</h2>`;
+ const R={
+  header:k=>`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${P}" style="background:${P};padding:22px 28px;font-family:${F}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td valign="middle">${b.logo?(ex?`<img src="${reg({src:b.logo,h:40,kind:'logo'})}" height="40" alt="Dermage" style="display:block;height:40px;width:auto;border:0">`:`<img src="${esc(b.logo)}" alt="Dermage" style="display:block;height:40px;width:auto">`):`<span style="font-family:${F};font-weight:600;font-size:28px;line-height:30px;color:#ffffff;letter-spacing:-0.5px">dermage</span>`}</td>${k.tag?`<td align="right" valign="middle"><span style="display:inline-block;border:1px solid #ffffff;border-radius:999px;padding:5px 14px;font-family:${F2};font-size:12px;line-height:16px;color:#ffffff">${esc(k.tag)}</span></td>`:''}</tr></table></td></tr></table>`,
+  hero:k=>T(photo(k.img,552,k.ratio==='orig'?null:Math.round(552/RAT[k.ratio]),18,'img'),'24px 24px 0'),
+  title:(k,i)=>{const t=k.asImg==='yes'&&k.title&&k._timg&&k._tkey===titleKey(k,D)?(ex?`<img src="${reg({src:k._timg,w:k._tw,kind:'png'})}" width="${k._tw}" alt="${esc(k.title)}" style="display:block;width:${k._tw}px;max-width:100%;height:auto;border:0">`:`<img src="${k._timg}" alt="${esc(k.title)}" style="display:block;width:${k._tw}px;max-width:100%;height:auto">`):`<h1 style="margin:0;font-family:${F};font-weight:500;font-size:30px;line-height:36px;color:${I}">${esc(k.title)}</h1>`;
+   return T(`${k.kicker?`<p style="margin:0 0 8px;font-family:${F2};font-size:14px;line-height:18px;color:${Pd};font-weight:600">${esc(k.kicker)}</p>`:''}${t}${k.text?`<p style="margin:14px 0 0;font-size:17px;line-height:27px;color:${M}">${fmt(k.text,I)}</p>`:''}`,'30px 28px 10px')},
+  text:k=>T(`<p style="margin:0;font-size:17px;line-height:27px;color:${M}">${fmt(k.text,I)}</p>`,'10px 28px'),
+  bullets:k=>{const mk=(n)=>{const base=`width:26px;height:26px;border-radius:13px;text-align:center;font-family:${F2};font-size:14px;line-height:26px;font-weight:600`;
+    if(k.style==='num')return `<div style="${base};background:${P};color:#ffffff">${n+1}</div>`;
+    if(k.style==='check')return `<div style="${base};background:${Sf};color:${Pd}">&#10003;</div>`;
+    if(k.style==='arrow')return `<div style="${base};color:${Pd};font-size:18px">&rarr;</div>`;
+    if(k.style==='icon')return icon(k.icon,26,'icon');
+    return `<div style="width:10px;height:10px;border-radius:5px;background:${P};margin:8px 8px 0"></div>`};
+   const rows=k.items.map((x,n)=>`<tr><td valign="top" width="40" style="width:40px;padding:0 0 14px">${mk(n)}</td><td valign="top" style="padding:2px 0 14px;font-family:${F}"><div style="font-size:17px;line-height:24px;color:${I};font-weight:500">${esc(x.t)}</div>${x.d?`<div style="font-size:15px;line-height:22px;color:${M};margin-top:2px">${esc(x.d)}</div>`:''}</td></tr>`).join('');
+   return T(`${k.title?`<h2 style="margin:0 0 14px;font-family:${F};font-weight:500;font-size:20px;line-height:26px;color:${I}">${esc(k.title)}</h2>`:''}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${rows}</table>`,'14px 28px 6px')},
+  iconlist:k=>{const n=+k.cols;const card=(x,j)=>n===1?`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${Sf}" style="background:${Sf};border-radius:18px;padding:16px 18px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td valign="top" width="60" style="width:60px">${icon(x.icon,44,'items.'+j+'.icon')}</td><td valign="top" style="font-family:${F}"><div style="font-weight:500;font-size:17px;line-height:22px;color:${I}">${esc(x.t)}</div><div style="font-size:15px;line-height:22px;color:${M};margin-top:4px">${esc(x.d)}</div></td></tr></table></td></tr></table>`
+    :`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${Sf}" style="background:${Sf};border-radius:18px;padding:18px 16px;font-family:${F}">${icon(x.icon,44,'items.'+j+'.icon')}<div style="font-weight:500;font-size:17px;line-height:22px;color:${I};margin-top:12px">${esc(x.t)}</div><div style="font-size:15px;line-height:21px;color:${M};margin-top:4px">${esc(x.d)}</div></td></tr></table>`;
+   return T(grid(k.items,n,12,card),'14px 24px 2px')},
+  imagetext:k=>{const ph=photo(k.img,250,250,16,'img');const tx=`<div style="font-family:${F};padding:${k.side==='left'?'4px 0 0 8px':'4px 8px 0 0'}"><div style="font-weight:500;font-size:20px;line-height:26px;color:${I}">${esc(k.title)}</div><div style="font-size:16px;line-height:25px;color:${M};margin-top:8px">${fmt(k.text,I)}</div>${k.linkLabel?`<div style="margin-top:12px"><a href="${esc(safeUrl(k.link)||'#')}" style="color:${Pd};font-weight:600;font-size:16px;text-decoration:none">${esc(k.linkLabel)} &rarr;</a></div>`:''}</div>`;
+   if(ex&&!k.img)return T(tx.replace(/padding:[^;"]*/,'padding:0 4px'),'16px 24px');return T(cols(k.side==='left'?[ph,tx]:[tx,ph],20),'16px 24px')},
+  gallery:k=>{const h=Math.round(270/RAT[k.ratio]);return T(cols([photo(k.img1,270,h,16,'img1'),photo(k.img2,270,h,16,'img2')],12),'16px 24px')},
+  people:k=>{const n=+k.cols,s=n===3?110:132;const card=(x,j)=>`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="font-family:${F};text-align:center;padding:4px">${photo(x.img,s,s,0,'items.'+j+'.img',true)}<div style="font-weight:500;font-size:17px;line-height:22px;color:${I};margin-top:12px">${esc(x.name)}</div><div style="font-size:14px;line-height:20px;color:${M}">${esc(x.role)}</div>${x.note?`<div style="display:inline-block;margin-top:8px;background:${Sf};color:${Pd};border-radius:999px;padding:3px 12px;font-family:${F2};font-size:13px;line-height:18px;font-weight:600">${esc(x.note)}</div>`:''}</td></tr></table>`;
+   return T(`${k.title?`<h2 style="margin:0 0 16px;font-family:${F};font-weight:500;font-size:20px;line-height:26px;color:${I}">${esc(k.title)}</h2>`:''}${grid(k.items,n,18,card)}`,'16px 24px 4px')},
+  event:k=>T(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${Sf}" style="background:${Sf};border-radius:20px;padding:16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="92" valign="middle" style="width:92px"><table role="presentation" width="92" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${P}" align="center" style="background:${P};border-radius:16px;padding:12px 0;text-align:center;font-family:${F2};color:#ffffff"><div style="font-size:36px;line-height:38px;font-weight:600">${esc(k.day)}</div><div style="font-size:14px;line-height:18px">${esc(k.month)}</div></td></tr></table></td><td valign="middle" style="padding-left:18px;font-family:${F}"><div style="font-weight:500;font-size:19px;line-height:24px;color:${I}">${esc(k.title)}</div><div style="font-size:15px;line-height:22px;color:${M};margin-top:4px">${esc(k.when)}</div><div style="font-size:15px;line-height:22px;color:${M}">${esc(k.where)}</div></td></tr></table></td></tr></table>`,'14px 24px'),
+  callout:k=>{const solid=k.style==='solid',bg=solid?P:Sf,tc=solid?'#ffffff':I,mc=solid?'#ffffff':M;
+   return T(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${bg}" style="background:${bg};border-radius:20px;padding:20px 22px"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>${k.icon&&(k.icon.src||!ex)?`<td valign="top" width="56" style="width:56px">${icon(k.icon,40,'icon')}</td>`:''}<td valign="top" style="font-family:${F}">${k.title?`<div style="font-weight:500;font-size:18px;line-height:24px;color:${tc}">${esc(k.title)}</div>`:''}<div style="font-size:16px;line-height:24px;color:${mc};${k.title?'margin-top:4px':''}">${fmt(k.text,tc)}</div></td></tr></table></td></tr></table>`,'14px 24px')},
+  button:k=>T(`<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="${k.align==='left'?'left':'center'}"><tr><td bgcolor="${P}" style="background:${P};border-radius:999px"><a href="${esc(safeUrl(k.url)||'#')}" style="display:inline-block;padding:15px 34px;font-family:${F};font-size:17px;line-height:20px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:999px">${esc(k.label)}</a></td></tr></table>`,'18px 28px 22px'),
+  divider:()=>T(`<div style="height:1px;line-height:1px;font-size:0;background:${L}">&nbsp;</div>`,'18px 28px'),
+  product:k=>{const tx=`<div style="font-family:${F};padding-left:6px">${k.line?`<div style="font-family:${F2};font-size:14px;line-height:18px;color:${Pd};font-weight:600">${esc(k.line)}</div>`:''}<div style="font-weight:500;font-size:24px;line-height:30px;color:${I};margin-top:4px">${esc(k.name)}</div>${k.items.length?`<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:12px">${k.items.map(x=>`<tr><td valign="top" width="22" style="width:22px;color:${Pd};font-size:15px;line-height:22px;font-family:${F}">&#10003;</td><td style="font-size:15px;line-height:22px;color:${M};font-family:${F};padding-bottom:4px">${esc(x.t)}</td></tr>`).join('')}</table>`:''}${k.date?`<div style="display:inline-block;margin-top:12px;background:${Sf};color:${I};border-radius:999px;padding:5px 14px;font-size:14px;line-height:18px;font-family:${F}">${esc(k.date)}</div>`:''}</div>`;
+   if(ex&&!k.img)return T(tx,'18px 24px');return T(cols([photo(k.img,240,240,18,'img'),tx],20),'18px 24px')},
+  numbers:k=>{const n=Math.min(k.items.length||1,4);const card=x=>`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${Sf}" align="center" style="background:${Sf};border-radius:18px;padding:22px 10px;text-align:center;font-family:${F}"><div style="font-size:38px;line-height:44px;font-weight:500;color:${P}">${esc(x.n)}</div><div style="font-size:14px;line-height:20px;color:${M};margin-top:4px">${esc(x.l)}</div></td></tr></table>`;
+   return T(`${k.title?H2(k.title):''}${grid(k.items,n,12,card)}`,'16px 24px 4px')},
+  steps:k=>T(`${k.title?H2(k.title):''}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${k.items.map((x,j)=>{const ph=photo(x.img,170,128,14,'items.'+j+'.img');const tx=`<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td valign="top" width="38" style="width:38px"><div style="width:26px;height:26px;border-radius:13px;background:${P};color:#ffffff;text-align:center;font-family:${F2};font-size:14px;line-height:26px;font-weight:600">${j+1}</div></td><td valign="top" style="font-family:${F}"><div style="font-weight:500;font-size:17px;line-height:24px;color:${I}">${esc(x.t)}</div>${x.d?`<div style="font-size:15px;line-height:22px;color:${M};margin-top:2px">${esc(x.d)}</div>`:''}</td></tr></table>`;
+   return `<tr><td style="padding-bottom:16px">${ph?`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="col" valign="top" width="186" style="width:186px;padding-right:16px">${ph}</td><td class="col" valign="top">${tx}</td></tr></table>`:tx}</td></tr>`}).join('')}</table>`,'16px 24px 4px'),
+  timeline:k=>T(`${k.title?H2(k.title):''}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${k.items.map((x,j,a)=>{const last=j===a.length-1;return `<tr><td valign="top" width="80" style="width:80px;padding:0 14px ${last?0:20}px 0;font-family:${F2};font-size:15px;line-height:22px;color:${Pd};font-weight:600">${esc(x.date)}</td><td valign="top" style="border-left:2px solid ${P};padding:0 0 ${last?0:20}px 16px;font-family:${F}"><div style="font-weight:500;font-size:17px;line-height:22px;color:${I}">${esc(x.t)}</div>${x.d?`<div style="font-size:15px;line-height:22px;color:${M};margin-top:2px">${esc(x.d)}</div>`:''}</td></tr>`}).join('')}</table>`,'16px 28px 10px'),
+  video:k=>{const h=Math.round(552/RAT['16:9']),u=esc(safeUrl(k.url)||'#');let im;
+   if(!k.img)im=photo('',552,h,18,'img');
+   else if(ex)im=`<a href="${u}"><img src="${reg({src:k.img,w:552,h,r:18,kind:'photo',play:P})}" width="552" height="${h}" alt="${esc(k.caption||'Assistir ao vídeo')}" style="display:block;width:100%;max-width:552px;height:auto;border:0;border-radius:18px"></a>`;
+   else im=`<div style="position:relative">${photo(k.img,552,h,18,'img')}<div style="position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:rgba(255,255,255,.94);pointer-events:none"><div style="width:0;height:0;border-style:solid;border-width:15px 0 15px 24px;border-color:transparent transparent transparent ${P};margin:21px 0 0 28px"></div></div></div>`;
+   return T(`${im}${k.caption?`<div style="font-family:${F};font-size:18px;line-height:24px;color:${I};font-weight:500;margin-top:14px">${esc(k.caption)}</div>`:''}${k.label?`<div style="margin-top:6px;font-family:${F}"><a href="${u}" style="color:${Pd};font-weight:600;font-size:16px;text-decoration:none">${esc(k.label)} &rarr;</a></div>`:''}`,'20px 24px 8px')},
+  contact:k=>T(`${k.title?H2(k.title):''}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${Sf}" style="background:${Sf};border-radius:18px;padding:16px 18px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>${k.img||!ex?`<td valign="middle" width="90" style="width:90px">${photo(k.img,72,72,0,'img',true,Sf)}</td>`:''}<td valign="middle" style="font-family:${F}"><div style="font-weight:500;font-size:18px;line-height:24px;color:${I}">${esc(k.name)}</div><div style="font-size:14px;line-height:20px;color:${M}">${esc(k.role)}</div>${k.email?`<div style="font-size:15px;line-height:22px;margin-top:6px"><a href="mailto:${esc(k.email)}" style="color:${Pd};text-decoration:none;font-weight:600">${esc(k.email)}</a></div>`:''}${k.phone?`<div style="font-size:15px;line-height:22px;color:${M}">${esc(k.phone)}</div>`:''}</td></tr></table></td></tr></table>`,'14px 24px'),
+  beforeafter:k=>{const h=Math.round(270/RAT[k.ratio||'4:5']);const cell=(img,l,p)=>{const ph=photo(img,270,h,16,p);return ph?`${ph}${l?`<div style="text-align:center;margin-top:10px"><span style="display:inline-block;background:${Sf};color:${I};border-radius:999px;padding:4px 14px;font-family:${F};font-size:14px;line-height:18px;font-weight:500">${esc(l)}</span></div>`:''}`:''};
+   return T(`${k.title?H2(k.title):''}${cols([cell(k.img1,k.l1,'img1'),cell(k.img2,k.l2,'img2')],12)}`,'16px 24px')},
+  links:k=>T(`${k.title?H2(k.title):''}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${k.items.map((x,j)=>{const u=esc(safeUrl(x.url)||'#');return `<tr><td data-li="${j}" style="padding-bottom:10px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${Sf}" style="background:${Sf};border-radius:16px;padding:12px 16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${x.icon&&(x.icon.src||!ex)?`<td valign="middle" width="52" style="width:52px">${icon(x.icon,36,'items.'+j+'.icon')}</td>`:''}<td valign="middle" style="font-family:${F}"><a href="${u}" style="text-decoration:none;color:${I};font-weight:500;font-size:16px;line-height:22px">${esc(x.t)}</a>${x.d?`<div style="font-size:14px;line-height:20px;color:${M}">${esc(x.d)}</div>`:''}</td><td valign="middle" align="right" width="28" style="width:28px;font-family:${F};font-size:20px"><a href="${u}" style="color:${P};text-decoration:none">&rarr;</a></td></tr></table></td></tr></table></td></tr>`}).join('')}</table>`,'14px 24px 4px'),
+  faq:k=>T(`${k.title?H2(k.title):''}${k.items.map((x,j)=>`<div style="${j?`border-top:1px solid ${L};`:''}padding:${j?14:0}px 0 14px;font-family:${F}"><div style="font-weight:500;font-size:17px;line-height:24px;color:${I}">${esc(x.q)}</div><div style="font-size:15px;line-height:23px;color:${M};margin-top:4px">${fmt(x.a,I)}</div></div>`).join('')}`,'14px 28px 4px'),
+  banner:k=>{const h=k.ratio==='orig'?null:Math.round(600/RAT[k.ratio]);const im=photo(k.img,600,h,0,'img');if(!im)return '';const u=safeUrl(k.url);return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:16px 0">${u&&ex?`<a href="${esc(u)}">${im}</a>`:im}</td></tr></table>`},
+  table:k=>{const parse=t=>String(t||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>l.split('|').map(c=>c.trim()));const hd=parse(k.head)[0]||[],rows=parse(k.rows);const n=Math.max(hd.length,1,...rows.map(r=>r.length));
+   const cell=(c,i,th)=>`<td valign="top" style="padding:10px ${i<n-1?12:0}px 10px 0;font-family:${F};font-size:15px;line-height:21px;${th?`color:${I};font-weight:500;border-bottom:2px solid ${P}`:`color:${M};border-bottom:1px solid ${L}`}">${esc(c||'')}</td>`;
+   return T(`${k.title?H2(k.title):''}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${hd.length?`<tr>${Array.from({length:n},(_,i)=>cell(hd[i],i,true)).join('')}</tr>`:''}${rows.map(r=>`<tr>${Array.from({length:n},(_,i)=>cell(r[i],i,false)).join('')}</tr>`).join('')}</table>`,'14px 28px 8px')},
+  footer:k=>`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#ffffff" align="center" style="background:#ffffff;border-top:1px solid ${L};padding:22px 28px;font-family:${F};font-size:13px;line-height:20px;color:${M};text-align:center">${fmt(k.text,I)}</td></tr></table>`
+ };
+ const body=D.blocks.map((k,i)=>`<tr><td${ex?` data-b="${i}"`:` data-i="${i}" class="${i===sel?'sel':''}"`} style="padding:0">${R[k.type]?R[k.type](k,i):''}</td></tr>`).join('')+(D.blocks.at(-1)?.type==='footer'?'':'<tr><td style="height:16px;font-size:0;line-height:0">&nbsp;</td></tr>');
+ const card=`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${b.page}" style="background:${b.page}"><tr><td align="center" style="padding:28px 12px"><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:100%;max-width:600px;background:#ffffff;border-radius:24px;overflow:hidden;border-collapse:separate">${body}</table></td></tr></table>`;
+ if(!ex)return {html:card,imgs};
+ const doc=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="x-apple-disable-message-reformatting"><title>${esc(D.subject)}</title><style>body{margin:0;padding:0}img{-ms-interpolation-mode:bicubic}a{color:${Pd}}@media (max-width:620px){.col{display:block!important;width:100%!important;padding:0 0 14px 0!important}}</style><!--[if mso]><style>table,td,div,p,h1,h2,a,span{font-family:Arial,sans-serif!important}</style><![endif]--></head><body style="margin:0;padding:0;background:${b.page}">${D.pre?`<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent">${esc(D.pre)}&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>`:''}${card}</body></html>`;
+ return {html:doc,imgs,frag:card};
+}
+
+/* ---------- títulos como imagem (fonte da marca em qualquer Outlook) ---------- */
+const titleKey=(k,D)=>k.title+'|'+D.brand.ink+'|w500';
+async function titleImg(k,D){
+ await document.fonts.load("500 60px 'Suncoast HUM'").catch(()=>{});
+ const W=552*2,fs=60,lh=72,c=document.createElement('canvas'),x=c.getContext('2d');
+ x.font=`500 ${fs}px 'Suncoast HUM',Arial,sans-serif`;
+ const lines=[];for(const para of k.title.split('\n')){let cur='';for(const w of para.split(/\s+/)){const t=cur?cur+' '+w:w;if(x.measureText(t).width>W&&cur){lines.push(cur);cur=w}else cur=t}lines.push(cur)}
+ x.font=`500 ${fs}px 'Suncoast HUM',Arial,sans-serif`;c.width=Math.min(W,Math.ceil(Math.max(...lines.map(l=>x.measureText(l).width)))+8);c.height=lines.length*lh+16;x.font=`500 ${fs}px 'Suncoast HUM',Arial,sans-serif`;x.fillStyle=D.brand.ink;x.textBaseline='top';
+ lines.forEach((l,i)=>x.fillText(l,0,i*lh+6));return {src:c.toDataURL('image/png'),w:Math.round(c.width/2)};
+}
+
+/* ---------- ícones -> PNG ---------- */
+async function drawIcon(ic,brand,size=192){
+ const c=document.createElement('canvas');c.width=c.height=size;const x=c.getContext('2d');const bg=colOf(ic.bg,brand),fg=colOf(ic.fg,brand);
+ if(ic.shape!=='none'){x.fillStyle=bg;x.beginPath();if(ic.shape==='circle')x.arc(size/2,size/2,size/2,0,Math.PI*2);else x.roundRect(0,0,size,size,size*.28);x.fill()}
+ if(ic.txt){await document.fonts.load(`600 80px 'Suncoast HUM'`).catch(()=>{});x.fillStyle=fg;x.font=`600 ${ic.txt.length>2?size*.3:size*.44}px 'Suncoast HUM',Arial,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(ic.txt,size/2,size/2+size*.02)}
+ else{const s=ic.shape==='none'?size*.84:size*.5,o=(size-s)/2;x.save();x.translate(o,o);x.scale(s/24,s/24);x.strokeStyle=fg;x.lineWidth=ic.w||2;x.lineCap='round';x.lineJoin='round';for(const d of (ICONS[ic.k]||ICONS.star).slice(1))x.stroke(new Path2D(d));x.restore()}
+ return c.toDataURL('image/png');
+}
+const icKey=(ic,b)=>[ic.k,ic.txt,ic.shape,colOf(ic.bg,b),colOf(ic.fg,b),ic.w].join('|');
+function eachIcon(o,f){if(!o||typeof o!=='object')return;for(const [k,v] of Object.entries(o)){if(k==='icon'&&v&&typeof v==='object'&&('k' in v||'txt' in v))f(v);else if(typeof v==='object')eachIcon(v,f)}}
+let busyGen=false;
+async function ensureAssets(){
+ if(busyGen)return;busyGen=true;let ch=false;
+ try{const todo=[];eachIcon(S.blocks,ic=>{const key=icKey(ic,S.brand);if(ic._key!==key||!ic.src)todo.push([ic,key])});
+  for(const [ic,key] of todo){ic.src=await drawIcon(ic,S.brand);ic._key=key;ch=true}
+  for(const k of S.blocks)if(k.type==='title'&&k.asImg==='yes'&&k.title){const key=titleKey(k,S);if(k._tkey!==key){const t=await titleImg(k,S);k._timg=t.src;k._tw=t.w;k._tkey=key;ch=true}}
+ }finally{busyGen=false}
+ if(ch)preview();
+}
+
+/* ---------- prévia (shadow DOM isola o CSS) ---------- */
+const host=$('#host'),root=host.attachShadow({mode:'open'});
+let raf=0;
+function preview(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const P=S.brand.primary;root.innerHTML=`<style>:host{display:block}[data-i]{cursor:pointer;transition:box-shadow .15s}[data-i]:hover{box-shadow:inset 0 0 0 2px ${P}55}.sel{box-shadow:inset 0 0 0 3px ${P}!important}a{pointer-events:none}[data-f]{cursor:pointer}</style>`+renderEmail(S,'preview').html;ensureAssets()})}
+root.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(!t)return;const i=+t.dataset.i;const f=e.target.closest('[data-f]');select(i);if(f)uploadTo(i,f.dataset.f,'photo');const ic=e.target.closest('[data-ic]');if(ic)openIcon(i,ic.dataset.ic)});
+
+/* ---------- seleção e inspetor ---------- */
+const SCH={
+ header:[['tag','Etiqueta (ex.: Lançamento, Aviso)','text']],
+ hero:[['img','Foto','photo'],['ratio','Proporção','sel',[['16:9','Paisagem 16:9'],['4:3','4:3'],['1:1','Quadrada'],['4:5','Retrato 4:5'],['orig','Original']]]],
+ title:[['kicker','Chamada acima do título (opcional)','text'],['title','Título','area'],['asImg','Título como imagem (mantém a fonte da marca em todo Outlook)','sel',[['yes','Sim'],['no','Não, texto normal']]],['text','Texto','area']],
+ text:[['text','Texto (use **negrito**; linha em branco = novo parágrafo)','area']],
+ bullets:[['title','Título (opcional)','text'],['style','Marcador','sel',[['dot','Ponto'],['num','Números'],['check','Check'],['arrow','Seta'],['icon','Ícone']]],['icon','Ícone do marcador','icon',null,k=>k.style==='icon'],['items','Itens','items',[['t','Texto','text'],['d','Detalhe (opcional)','text']]]],
+ iconlist:[['cols','Colunas','sel',[['1','1 por linha'],['2','2 por linha'],['3','3 por linha']]],['items','Itens','items',[['icon','Ícone','icon'],['t','Título','text'],['d','Texto','area']]]],
+ imagetext:[['img','Foto','photo'],['side','Foto do lado','sel',[['left','Esquerdo'],['right','Direito']]],['title','Título','text'],['text','Texto','area'],['linkLabel','Texto do link (opcional)','text'],['link','Link (https://…)','text']],
+ gallery:[['img1','Foto 1','photo'],['img2','Foto 2','photo'],['ratio','Proporção','sel',[['1:1','Quadradas'],['4:5','Retrato'],['4:3','Paisagem']]]],
+ people:[['title','Título (opcional)','text'],['cols','Por linha','sel',[['2','2'],['3','3']]],['items','Pessoas','items',[['img','Foto (fica redonda)','photo'],['name','Nome','text'],['role','Cargo / área','text'],['note','Etiqueta (data, cidade…)','text']]]],
+ event:[['day','Dia','text'],['month','Mês','text'],['title','Evento','text'],['when','Quando','text'],['where','Onde','text']],
+ callout:[['style','Estilo','sel',[['soft','Suave'],['solid','Laranja cheio']]],['icon','Ícone (opcional)','icon'],['title','Título (opcional)','text'],['text','Texto','area']],
+ button:[['label','Texto do botão','text'],['url','Link (https://…)','text'],['align','Alinhamento','sel',[['center','Centro'],['left','Esquerda']]]],
+ divider:[],
+ product:[['img','Foto do produto','photo'],['line','Linha (opcional)','text'],['name','Nome do produto','text'],['items','Benefícios','items',[['t','Benefício','text']]],['date','Etiqueta (ex.: Nas lojas em 15/01)','text']],
+ numbers:[['title','Título (opcional)','text'],['items','Números (até 4 por linha)','items',[['n','Número','text'],['l','Legenda','text']]]],
+ steps:[['title','Título (opcional)','text'],['items','Etapas','items',[['img','Foto (opcional)','photo'],['t','Título','text'],['d','Texto','area']]]],
+ timeline:[['title','Título (opcional)','text'],['items','Datas','items',[['date','Data','text'],['t','O que acontece','text'],['d','Detalhe (opcional)','text']]]],
+ video:[['img','Capa do vídeo (o botão de play é colocado sozinho)','photo'],['url','Link do vídeo (YouTube, Drive, SharePoint…)','text'],['caption','Título (opcional)','text'],['label','Texto do link','text']],
+ contact:[['title','Título (opcional)','text'],['img','Foto (fica redonda)','photo'],['name','Nome','text'],['role','Cargo / área','text'],['email','E-mail','text'],['phone','Telefone / ramal','text']],
+ beforeafter:[['title','Título (opcional)','text'],['img1','Primeira foto','photo'],['l1','Etiqueta da primeira','text'],['img2','Segunda foto','photo'],['l2','Etiqueta da segunda','text'],['ratio','Proporção','sel',[['4:5','Retrato'],['1:1','Quadrada'],['4:3','Paisagem']]]],
+ links:[['title','Título (opcional)','text'],['items','Links','items',[['icon','Ícone','icon'],['t','Nome','text'],['d','Descrição (opcional)','text'],['url','Link (https://…)','text']]]],
+ faq:[['title','Título (opcional)','text'],['items','Perguntas','items',[['q','Pergunta','text'],['a','Resposta','area']]]],
+ banner:[['img','Imagem (de ponta a ponta)','photo'],['ratio','Proporção','sel',[['16:9','16:9'],['3:1','Faixa 3:1'],['1:1','Quadrada'],['orig','Original']]],['url','Link ao clicar (opcional)','text']],
+ table:[['title','Título (opcional)','text'],['head','Cabeçalho (separe as colunas com |)','text'],['rows','Linhas: uma por linha, colunas separadas por |','area']],
+ footer:[['text','Texto','area']]
+};
+const getP=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
+const setP=(o,p,v)=>{const ks=p.split('.');const l=ks.pop();ks.reduce((a,k)=>a[k],o)[l]=v};
+const X=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const UP='M12 19V5M5 12l7-7 7 7',DN='M12 5v14M19 12l-7 7-7-7',DEL='M18 6 6 18M6 6l12 12',DUP='M8 8h12v12H8zM4 16V4h12';
+function field(k,f,path){const [key,label,type,opts,cond]=f;if(cond&&!cond(k))return '';const p=path+key,v=getP(S.blocks[sel],p);const id='f_'+p.replace(/\./g,'_');
+ if(type==='text')return `<label class="lbl" for="${id}">${label}</label><input class="inp" id="${id}" data-p="${p}" value="${esc(v)}">`;
+ if(type==='area')return `<label class="lbl" for="${id}">${label}</label><textarea class="inp" id="${id}" data-p="${p}">${esc(v)}</textarea>`;
+ if(type==='sel')return `<label class="lbl" for="${id}">${label}</label><select class="inp" id="${id}" data-p="${p}" data-s="1">${opts.map(([a,b])=>`<option value="${a}"${a===v?' selected':''}>${b}</option>`).join('')}</select>`;
+ if(type==='photo')return `<span class="lbl">${label}</span><div class="ph" data-drop="${p}">${v?`<img src="${esc(v)}" alt="">`:'<div class="nf"></div>'}<div class="row"><button class="sbtn f" data-up="${p}">${v?'Trocar':'Subir foto'}</button>${v?`<button class="sbtn" data-rm="${p}">Remover</button>`:''}</div></div>`;
+ if(type==='icon')return `<span class="lbl">${label}</span><div class="ph ic">${v&&v.src?`<img src="${v.src}" alt="">`:'<div class="nf"></div>'}<div class="row"><button class="sbtn f" data-icp="${p}">${v?'Editar ícone':'Escolher ícone'}</button>${v&&type==='icon'&&!label.includes('marcador')&&!path?`<button class="sbtn" data-rm="${p}">Remover</button>`:''}</div></div>`;
+ if(type==='items')return `<span class="lbl">${label}</span>${(v||[]).map((it,j)=>`<div class="itm"><div class="ih"><b>${j+1}</b><button class="x" title="Subir" data-im="${p}.${j}.-1">${X(UP)}</button><button class="x" title="Descer" data-im="${p}.${j}.1">${X(DN)}</button><button class="x" title="Excluir" data-id="${p}.${j}">${X(DEL)}</button></div>${opts.map(sf=>field(k,sf,p+'.'+j+'.')).join('')}</div>`).join('')}<button class="sbtn add" data-ia="${p}">+ Adicionar</button>`;
+ return ''}
+function inspector(){const el=$('#insp');const k=S.blocks[sel];
+ if(!k){el.classList.remove('on');el.innerHTML=`<div class="empty">${svgI('sparkles',1.6)}Clique em um bloco do e-mail para editar.<br>Para incluir algo novo, use a aba Blocos.</div>`;return}
+ el.classList.add('on');
+ el.innerHTML=`<div class="ih"><b>${NAMES[k.type]}</b><button class="x" title="Subir bloco" data-b="up">${X(UP)}</button><button class="x" title="Descer bloco" data-b="down">${X(DN)}</button><button class="x" title="Duplicar" data-b="dup">${X(DUP)}</button><button class="x" title="Excluir bloco" data-b="del">${X(DEL)}</button><button class="x closeS" title="Fechar" data-b="close">${X('M6 9l6 6 6-6')}</button></div>${SCH[k.type].map(f=>field(k,f,'')).join('')||'<p class="hint">Este bloco não tem opções.</p>'}`}
+function select(i){sel=i;inspector();preview()}
+function full(){inspector();preview();syncEnv();syncBrand();persist()}
+
+const insp=$('#insp');
+insp.addEventListener('focusin',e=>{if(e.target.dataset.p)snap()});
+insp.addEventListener('input',e=>{const p=e.target.dataset.p;if(!p||e.target.dataset.s)return;setP(S.blocks[sel],p,e.target.value);preview();persist()});
+insp.addEventListener('change',e=>{const p=e.target.dataset.p;if(!p||!e.target.dataset.s)return;setP(S.blocks[sel],p,e.target.value);inspector();preview();persist()});
+insp.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const k=S.blocks[sel],d=t.dataset;
+ if(d.b){if(d.b==='close'){sel=-1;inspector();preview();return}snap();const A=S.blocks;
+  if(d.b==='up'&&sel>0){[A[sel-1],A[sel]]=[A[sel],A[sel-1]];sel--}
+  else if(d.b==='down'&&sel<A.length-1){[A[sel+1],A[sel]]=[A[sel],A[sel+1]];sel++}
+  else if(d.b==='dup'){const c=clone(k);c.id=uid();A.splice(sel+1,0,c);sel++}
+  else if(d.b==='del'){A.splice(sel,1);sel=Math.min(sel,A.length-1);toast('Bloco excluído. Ctrl+Z desfaz.')}
+  full();return}
+ if(d.up)return uploadTo(sel,d.up,'photo');
+ if(d.rm){snap();setP(k,d.rm,d.rm.endsWith('icon')?null:'');full();return}
+ if(d.icp)return openIcon(sel,d.icp);
+ if(d.ia){snap();const sch=SCH[k.type].find(f=>f[0]===d.ia.split('.').pop()||d.ia===f[0]);const arr=getP(k,d.ia);const o={};for(const [kk,,ty] of sch[3])o[kk]=ty==='icon'?IC('star'):'';Object.assign(o,({bullets:{t:'Novo item'},people:{name:'Nome',role:'Cargo'},numbers:{n:'00',l:'Legenda'},timeline:{date:'00/00',t:'Nova etapa'},faq:{q:'Nova pergunta?',a:'Resposta.'},links:{t:'Novo link',url:'https://',icon:IC('link')},product:{t:'Novo benefício'},steps:{t:'Nova etapa'}})[k.type]||{t:'Título'});arr.push(o);full();return}
+ if(d.id){snap();const parts=d.id.split('.');const j=+parts.pop();getP(k,parts.join('.')).splice(j,1);full();return}
+ if(d.im){snap();const parts=d.im.split('.');const dir=+parts.pop(),j=+parts.pop(),arr=getP(k,parts.join('.'));const n=j+dir;if(n<0||n>=arr.length)return;[arr[j],arr[n]]=[arr[n],arr[j]];full()}
+});
+insp.addEventListener('dragover',e=>{const z=e.target.closest('[data-drop]');if(z){e.preventDefault();z.classList.add('drag')}});
+insp.addEventListener('dragleave',e=>{const z=e.target.closest('[data-drop]');if(z)z.classList.remove('drag')});
+insp.addEventListener('drop',e=>{const z=e.target.closest('[data-drop]');if(!z)return;e.preventDefault();const f=e.dataTransfer.files[0];if(f)applyFile(sel,z.dataset.drop,f,'photo')});
+
+/* ---------- fotos ---------- */
+let assets=null,downloads=null,db=null,user=null,canWrite=true;
+function pick(accept){return new Promise(ok=>{const f=$('#file');f.value='';f.accept=accept;f.onchange=()=>ok(f.files[0]||null);f.click()})}
+async function uploadTo(i,path,kind){const f=await pick('image/*');if(f)applyFile(i,path,f,kind)}
+async function processFile(f,kind){
+ if(!/^image\//.test(f.type))throw new Error('Envie uma imagem (JPG, PNG ou SVG).');
+ const u=URL.createObjectURL(f);let img;try{img=await loadImg(u)}finally{URL.revokeObjectURL(u)}
+ const max=kind==='logo'?900:1600,sc=Math.min(1,max/Math.max(img.naturalWidth||max,img.naturalHeight||max));
+ const c=document.createElement('canvas');c.width=Math.round((img.naturalWidth||max)*sc);c.height=Math.round((img.naturalHeight||max)*sc);const x=c.getContext('2d');
+ const type=kind==='logo'?'image/png':'image/jpeg';if(type==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(img,0,0,c.width,c.height);
+ if(assets){try{const blob=await new Promise(r=>c.toBlob(r,type,.88));const r=await assets.upload(blob,{type});return '/_blob/'+r.id}catch(e){console.warn(e)}}
+ return c.toDataURL(type,.88);
+}
+async function applyFile(i,path,f,kind){toast('Preparando a foto…');try{const src=await processFile(f,kind);snap();setP(S.blocks[i],path,src);if(sel!==i)sel=i;full();toast('Foto adicionada')}catch(e){toast(e.message||'Não foi possível abrir essa imagem')}}
+
+/* ---------- abas, modelos, blocos ---------- */
+function view(v){$$('.nav button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));$$('.view').forEach(p=>p.classList.toggle('on',p.id==='v-'+v));if(v!=='mail'){sel=-1;inspector()}window.scrollTo(0,0);if(v==='mail')fit()}
+$$('.nav button').forEach(b=>b.onclick=()=>view(b.dataset.v));
+let tplCat='Todos';
+function renderTpl(){const cats=['Todos',...new Set(Object.values(TPL).map(t=>t.k))];$('#tplChips').innerHTML=cats.map(c=>`<button data-cat="${c}" class="${c===tplCat?'on':''}">${c}</button>`).join('');
+ $('#tplList').innerHTML=Object.entries(TPL).filter(([k,t])=>tplCat==='Todos'||t.k===tplCat).map(([k,t])=>`<button class="tpl" data-tp="${k}"><i>${t.k}</i><b>${t.n}</b><small>${t.d}</small></button>`).join('')}
+renderTpl();$('#tplChips').onclick=e=>{const b=e.target.closest('[data-cat]');if(b){tplCat=b.dataset.cat;renderTpl()}};
+$('#tplList').onclick=e=>{const b=e.target.closest('[data-tp]');if(!b)return;ask('Trocar de modelo?','O e-mail atual será substituído. Se quiser guardá-lo, salve antes.',()=>{snap();const keep={to:S.to,rcp:S.rcp,mode:S.mode,batch:S.batch};S={...newDoc(b.dataset.tp),...keep};sel=-1;full();view('mail');toast('Modelo aplicado')})};
+$('#blkList').innerHTML=Object.keys(NAMES).map(k=>`<button class="blk" data-bk="${k}">${svgI(BLKICON[k])}${NAMES[k]}</button>`).join('');
+$('#blkList').onclick=e=>{const b=e.target.closest('[data-bk]');if(!b)return;snap();const A=S.blocks;let at=sel>=0?sel+1:A.findIndex(x=>x.type==='footer');if(at<0)at=A.length;A.splice(at,0,B(b.dataset.bk));sel=at;view('mail');full();toast(NAMES[b.dataset.bk]+' adicionado')};
+
+/* ---------- envelope ---------- */
+function syncEnv(){rcpSum();$('#eSub').value=S.subject||'';$('#ePre').value=S.pre||''}
+[['#eSub','subject'],['#ePre','pre']].forEach(([s,k])=>{$(s).addEventListener('input',e=>{S[k]=e.target.value;persist()})});
+
+/* ---------- marca ---------- */
+function syncBrand(){const b=S.brand;[['P','primary'],['I','ink'],['B','page']].forEach(([s,k])=>{$('#c'+s).value=b[k];$('#c'+s+'h').value=b[k]});$('#logoRm').disabled=!b.logo}
+[['P','primary'],['I','ink'],['B','page']].forEach(([s,k])=>{
+ $('#c'+s).addEventListener('focus',snap);$('#c'+s).addEventListener('input',e=>{S.brand[k]=e.target.value;$('#c'+s+'h').value=e.target.value;preview();persist()});
+ $('#c'+s+'h').addEventListener('input',e=>{const v=e.target.value.trim();if(hex(v)){S.brand[k]=v;$('#c'+s).value=v;preview();persist()}})});
+$('#logoUp').onclick=async()=>{const f=await pick('image/png,image/svg+xml,image/jpeg,image/webp');if(!f)return;try{const src=await processFile(f,'logo');snap();S.brand.logo=src;full();toast('Logo aplicado')}catch(e){toast(e.message)}};
+$('#logoRm').onclick=()=>{snap();S.brand.logo='';full()};
+$('#brandSave').onclick=()=>{try{localStorage.setItem('dmg-brand',JSON.stringify(S.brand));teamBrand=clone(S.brand);toast('Marca salva: os próximos modelos já abrem com ela')}catch(e){toast('Não consegui salvar a marca (logo muito grande?)')}};
+
+/* ---------- confirmação ---------- */
+let askFn=null;
+function ask(t,p,fn,extra=''){$('#askT').textContent=t;$('#askP').textContent=p;$('#askX').innerHTML=extra;askFn=fn;$('#mAsk').classList.add('on');setTimeout(()=>($('#askX input')||$('#askYes')).focus(),30)}
+$('#askNo').onclick=()=>$('#mAsk').classList.remove('on');
+$('#askYes').onclick=()=>{$('#mAsk').classList.remove('on');const f=askFn;askFn=null;f&&f()};
+
+/* ---------- criador de ícones ---------- */
+let IS=IC('gift'),icTarget=null,icLib=[];
+const BGS=['P','S','I','W'],FGS=['W','P','I'];
+function icDots(id,list,cur,key){$(id).innerHTML=list.map(t=>`<button data-c="${t}" class="${t===cur?'on':''}" style="background:${colOf(t,S.brand)}" title="${{P:'Laranja',S:'Cinza claro',I:'Escuro',W:'Branco'}[t]}"></button>`).join('')+`<input type="color" data-k="${key}" value="${hex(cur)?cur:colOf(cur,S.brand)}" title="Outra cor">`}
+async function icRender(){
+ $('#icGrid').innerHTML=Object.entries(ICONS).filter(([k,v])=>!$('#icQ').value||v[0].includes($('#icQ').value.toLowerCase())||k.includes($('#icQ').value.toLowerCase())).map(([k,v])=>`<button data-k="${k}" class="${k===IS.k&&!IS.txt?'on':''}" title="${v[0]}">${svgI(k)}${v[0]}</button>`).join('');
+ $$('#icShape button').forEach(b=>b.classList.toggle('on',b.dataset.v===IS.shape));$$('#icW button').forEach(b=>b.classList.toggle('on',+b.dataset.v===+IS.w));
+ icDots('#icBg',BGS,IS.bg,'bg');icDots('#icFg',FGS,IS.fg,'fg');$('#icTxt').value=IS.txt||'';
+ $('#icPrev').src=await drawIcon(IS,S.brand,256);$('#icUse').style.display=icTarget?'':'none';
+}
+function openIcon(i,path){icTarget=i==null?null:{i,path};const cur=icTarget?getP(S.blocks[i],path):null;IS=cur?{...IC('gift'),...clone(cur)}:IC('gift');delete IS.src;delete IS._key;$('#mIcon').classList.add('on');icRender();renderLib()}
+$('#bIcons').onclick=()=>openIcon(null);
+$('#icQ').oninput=icRender;
+$('#icTxt').oninput=e=>{IS.txt=e.target.value.trim();icRender()};
+$('#icGrid').onclick=e=>{const b=e.target.closest('[data-k]');if(b){IS.k=b.dataset.k;IS.txt='';icRender()}};
+$('#icShape').onclick=e=>{const b=e.target.closest('button');if(b){IS.shape=b.dataset.v;icRender()}};
+$('#icW').onclick=e=>{const b=e.target.closest('button');if(b){IS.w=+b.dataset.v;icRender()}};
+for(const [id,key] of [['#icBg','bg'],['#icFg','fg']]){$(id).addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){IS[key]=b.dataset.c;icRender()}});$(id).addEventListener('change',e=>{if(e.target.type==='color'){IS[key]=e.target.value;icRender()}})}
+$('#mIcon').addEventListener('click',async e=>{const b=e.target.closest('[data-ic]');if(e.target.id==='mIcon'||b?.dataset.ic==='close'){$('#mIcon').classList.remove('on');return}if(!b)return;
+ if(b.dataset.ic==='use'&&icTarget){snap();setP(S.blocks[icTarget.i],icTarget.path,clone(IS));$('#mIcon').classList.remove('on');sel=icTarget.i;full();return}
+ if(b.dataset.ic==='png'){const data=await drawIcon(IS,S.brand,512);const bytes=b64ToBytes(data.split(',')[1]);save('icone-'+(IS.txt||IS.k)+'.png',new Blob([bytes],{type:'image/png'}))}
+ if(b.dataset.ic==='lib'){const o=clone(IS);delete o.src;delete o._key;icLib.unshift({spec:o});icLib=icLib.slice(0,60);try{localStorage.setItem('dmg-icons',JSON.stringify(icLib))}catch(e){}renderLib();toast('Ícone salvo na sua biblioteca')}});
+async function renderLib(){const el=$('#icLib');if(!icLib.length){el.innerHTML='<small style="color:var(--mut)">Nenhum ainda.</small>';return}el.innerHTML='';for(const [n,it] of icLib.slice(0,40).entries()){const b=document.createElement('button');b.title='Usar este';const im=document.createElement('img');im.alt='';im.src=await drawIcon(it.spec,S.brand,96);b.append(im);b.onclick=()=>{IS={...IC('gift'),...clone(it.spec)};icRender()};el.append(b)}}
+
+/* ---------- exportação ---------- */
+async function bake(m){
+ if(m.kind==='png'&&m.src.startsWith('data:image/png'))return m.src;
+ const img=await loadImg(m.src);
+ if(m.kind==='logo'||m.kind==='png'){const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);return c.toDataURL('image/png')}
+ const k=2,w=m.w,h=m.h||Math.round(m.w*img.naturalHeight/img.naturalWidth),c=document.createElement('canvas');c.width=w*k;c.height=h*k;const x=c.getContext('2d');
+ x.fillStyle=m.bg||'#ffffff';x.fillRect(0,0,c.width,c.height);x.beginPath();if(m.circle)x.arc(c.width/2,c.height/2,c.width/2,0,Math.PI*2);else x.roundRect(0,0,c.width,c.height,m.r*k);x.clip();
+ const s=Math.max(c.width/img.naturalWidth,c.height/img.naturalHeight),dw=img.naturalWidth*s,dh=img.naturalHeight*s;x.drawImage(img,(c.width-dw)/2,(c.height-dh)/2,dw,dh);
+ if(m.play){const cx=c.width/2,cy=c.height/2,R=36*k;x.fillStyle='rgba(255,255,255,.94)';x.beginPath();x.arc(cx,cy,R,0,Math.PI*2);x.fill();x.fillStyle=m.play;x.beginPath();x.moveTo(cx-R*.28,cy-R*.42);x.lineTo(cx+R*.48,cy);x.lineTo(cx-R*.28,cy+R*.42);x.closePath();x.fill()}
+ return c.toDataURL('image/jpeg',.86);
+}
+async function buildExport(){await ensureAssets();const r=renderEmail(S,'export');const out=[];for(const m of r.imgs){try{out.push(await bake(m))}catch(e){out.push(null)}}
+ const fill=(s,fn)=>s.replace(/__IMG_(\d+)__/g,(_,n)=>fn(+n));return {r,out,fill}}
+const b64ToBytes=s=>{const bin=atob(s),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u};
+const bytesToB64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+const wrap=s=>s.replace(/.{1,76}/g,'$&\r\n');
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=t[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}})();
+function zip(files){const enc=new TextEncoder(),d=new Date(),dt=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate(),tm=(d.getHours()<<11)|(d.getMinutes()<<5);const parts=[],cen=[];let off=0;
+ for(const f of files){const nm=enc.encode(f.name),crc=CRC(f.data),sz=f.data.length;const lh=new DataView(new ArrayBuffer(30));
+  [[0,0x04034b50,4],[4,20,2],[6,0x0800,2],[8,0,2],[10,tm,2],[12,dt,2],[14,crc,4],[18,sz,4],[22,sz,4],[26,nm.length,2],[28,0,2]].forEach(([o,v,n])=>n===4?lh.setUint32(o,v,true):lh.setUint16(o,v,true));
+  parts.push(new Uint8Array(lh.buffer),nm,f.data);const ch=new DataView(new ArrayBuffer(46));
+  [[0,0x02014b50,4],[4,20,2],[6,20,2],[8,0x0800,2],[10,0,2],[12,tm,2],[14,dt,2],[16,crc,4],[20,sz,4],[24,sz,4],[28,nm.length,2],[30,0,2],[32,0,2],[34,0,2],[36,0,2],[38,0,4],[42,off,4]].forEach(([o,v,n])=>n===4?ch.setUint32(o,v,true):ch.setUint16(o,v,true));
+  cen.push(new Uint8Array(ch.buffer),nm);off+=30+nm.length+sz}
+ const cs=cen.reduce((a,u)=>a+u.length,0),end=new DataView(new ArrayBuffer(22));[[0,0x06054b50,4],[4,0,2],[6,0,2],[8,files.length,2],[10,files.length,2],[12,cs,4],[16,off,4],[20,0,2]].forEach(([o,v,n])=>n===4?end.setUint32(o,v,true):end.setUint16(o,v,true));
+ return new Blob([...parts,...cen,new Uint8Array(end.buffer)],{type:'application/zip'})}
+const fname=()=>(S.subject||'Comunicado Dermage').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w\s-]/g,'').trim().slice(0,60)||'Comunicado Dermage';
+async function save(name,data){try{const blob=data instanceof Blob?data:new Blob([data],{type:'text/html'});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Arquivo baixado: '+name)}catch(e){toast('Não foi possível baixar aqui')}}
+async function exportHtml(){const {r,out,fill}=await buildExport();await save(fname()+'.html',fill(r.html,n=>out[n]||''))}
+$('#bHtml').onclick=exportHtml;
+$('#pClose').onclick=()=>$('#mPaste').classList.remove('on');
+
+/* ---------- Outlook: inserir no e-mail ---------- */
+let inOutlook=false,inserted=[],busyIns=false;
+function envNote(){const n=$('#envNote');if(!inOutlook)n.textContent='Fora do Outlook: dá para montar o e-mail, mas o botão Inserir só funciona dentro de uma mensagem nova do Outlook.';else if(S.rcp.length>500)n.textContent=`A lista tem ${S.rcp.length} pessoas: o Microsoft 365 aceita até 500 por mensagem. Só as primeiras 500 vão entrar.`;else n.textContent=''}
+const P=fn=>new Promise((ok,no)=>fn(res=>res.status===Office.AsyncResultStatus.Succeeded?ok(res.value):no(res.error||new Error('falhou'))));
+let asImg=true;try{asImg=localStorage.getItem('dmg-asimg')!=='0'}catch(e){}
+$('#asImg').checked=asImg;$('#asImg').onchange=e=>{asImg=e.target.checked;try{localStorage.setItem('dmg-asimg',asImg?'1':'0')}catch(_){}toast(asImg?'O e-mail vai como imagem':'O e-mail vai como texto')};
+
+/* ---------- blocos -> imagem ---------- */
+let fontCSS=null;
+async function getFontCSS(){if(fontCSS!==null)return fontCSS;let css='';
+ for(const [f,w,fmt,mime] of [['fonts/suncoasthum-regular.ttf','400','truetype','font/ttf'],['fonts/suncoasthum-medium.otf','500','opentype','font/otf'],['fonts/suncoasthum-semibold.ttf','600 800','truetype','font/ttf']]){
+  try{const buf=await (await fetch(f)).arrayBuffer();css+=`@font-face{font-family:'Suncoast HUM';src:url(data:${mime};base64,${bytesToB64(new Uint8Array(buf))}) format('${fmt}');font-weight:${w}}`}catch(e){}}
+ return fontCSS=css}
+async function rasterize(node,w,h,css,K){
+ const ser=new XMLSerializer();const inner=[...node.childNodes].map(n=>ser.serializeToString(n)).join('');
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><style>${css}</style><foreignObject x="0" y="0" width="${w}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" style="width:${w}px;height:${h}px;margin:0;padding:0;background:#ffffff;line-height:normal">${inner}</div></foreignObject></svg>`;
+ const img=await loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg));
+ try{await img.decode()}catch(e){}
+ await new Promise(r=>setTimeout(r,60));
+ const c=document.createElement('canvas');c.width=Math.round(w*K);c.height=Math.round(h*K);const x=c.getContext('2d');x.fillStyle='#ffffff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+ c.toDataURL('image/png').length;/* lança erro se o navegador bloquear */
+ return c}
+const clean=t=>String(t||'').replace(/\s+/g,' ').trim();
+async function buildImageEmail(){
+ await document.fonts.ready;
+ const {r,out,fill}=await buildExport();const b=S.brand,K=2;
+ const box=document.createElement('div');box.style.cssText='position:fixed;left:-20000px;top:0;width:624px;background:#ffffff';
+ box.innerHTML=fill(r.frag,n=>out[n]||'');document.body.append(box);
+ try{
+  await Promise.all([...box.querySelectorAll('img')].map(i=>i.complete?0:new Promise(ok=>{i.onload=i.onerror=ok})));
+  await new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)));
+  const css=await getFontCSS(),slices=[];
+  for(const td of box.querySelectorAll('[data-b]')){
+   const R0=td.getBoundingClientRect(),w=Math.round(R0.width),h=Math.round(R0.height);if(h<2)continue;
+   const canvas=await rasterize(td,w,h,css,K);
+   const hrefs=[...new Set([...td.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')).filter(u=>u&&u!=='#'))];
+   const photo=!!td.querySelector('img[src^="data:image/jpeg"]');const items=[...td.querySelectorAll('[data-li]')];
+   let cuts=[];
+   if(hrefs.length>1&&items.length){let y=0;for(const it of items){const ir=it.getBoundingClientRect(),t=Math.round(ir.top-R0.top),bt=Math.round(ir.bottom-R0.top);if(t>y)cuts.push({y0:y,y1:t,alt:y===0?clean(td.querySelector('h2')?.textContent):''});const a=it.querySelector('a[href]'),u=a&&a.getAttribute('href');cuts.push({y0:t,y1:bt,href:u&&u!=='#'?u:null,alt:clean(it.textContent).replace(/ ?→$/,'')});y=bt}if(y<h)cuts.push({y0:y,y1:h,alt:''})}
+   else cuts=[{y0:0,y1:h,href:hrefs.length===1?hrefs[0]:null,alt:clean(td.textContent).slice(0,400)}];
+   for(const c of cuts)if(c.y1-c.y0>0)slices.push({...c,canvas,w,photo})}
+  return slices.map((s,n)=>{const H=s.y1-s.y0,c=document.createElement('canvas');c.width=Math.round(s.w*K);c.height=Math.round(H*K);const x=c.getContext('2d'),RR=24*K,top=n===0,bot=n===slices.length-1;
+   x.fillStyle=b.page;x.fillRect(0,0,c.width,c.height);x.save();x.beginPath();x.roundRect(0,0,c.width,c.height,[top?RR:0,top?RR:0,bot?RR:0,bot?RR:0]);x.clip();
+   x.drawImage(s.canvas,0,Math.round(s.y0*K),c.width,c.height,0,0,c.width,c.height);x.restore();
+   return {data:c.toDataURL(s.photo?'image/jpeg':'image/png',.9),w:s.w,h:Math.round(H),href:s.href,alt:s.alt}})
+ }finally{box.remove()}
+}
+function imageEmailHtml(list,src){const b=S.brand;
+ const rows=list.map((m,i)=>{const im=`<img src="${src[i]}" width="${m.w}" height="${m.h}" alt="${esc(m.alt)}" style="display:block;width:100%;max-width:${m.w}px;height:auto;border:0;outline:none;text-decoration:none">`;return `<tr><td style="padding:0;line-height:0;font-size:0">${m.href?`<a href="${esc(m.href)}" target="_blank" style="display:block">${im}</a>`:im}</td></tr>`}).join('');
+ return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(S.subject)}</title></head><body style="margin:0;padding:0;background:${b.page}">${S.pre?`<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent">${esc(S.pre)}</div>`:''}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${b.page}" style="background:${b.page}"><tr><td align="center" style="padding:28px 12px"><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;border-collapse:collapse">${rows}</table></td></tr></table></body></html>`}
+
+async function insertMail(){
+ if(busyIns)return;
+ if(!inOutlook)return toast('Abra pelo Outlook: Novo e-mail → Comunicados.');
+ const item=Office.context.mailbox.item;
+ if(!item||!item.body||!item.body.setAsync)return toast('Abra uma mensagem nova para inserir o comunicado.');
+ busyIns=true;const btn=$('#bInsert');btn.disabled=true;btn.textContent='Inserindo…';
+ try{
+  const inline=Office.context.requirements.isSetSupported('Mailbox','1.8')&&!!item.addFileAttachmentFromBase64Async;
+  let parts,makeHtml,usedImg=false;
+  if(asImg&&inline){
+   try{const list=await buildImageEmail();parts=list.map(m=>m.data);makeHtml=src=>imageEmailHtml(list,src);usedImg=true}
+   catch(e){console.warn('imagem falhou',e);toast('Não consegui gerar as imagens aqui; vai como texto.')}
+  }
+  if(!usedImg){const {r,out,fill}=await buildExport();parts=out;makeHtml=src=>fill(r.html,n=>src[n]||'')}
+  for(const id of inserted){try{await P(cb=>item.removeAttachmentAsync(id,cb))}catch(e){}}
+  inserted=[];
+  await P(cb=>item.body.getAsync(Office.CoercionType.Html,cb));
+  const stamp=uid(),src=[];
+  for(let n=0;n<parts.length;n++){const d=parts[n];if(!d)continue;const m=d.match(/^data:(image\/(\w+));base64,(.*)$/);if(!m)continue;
+   if(inline){const name=`dermage-${stamp}-${n}.${m[2]==='jpeg'?'jpg':m[2]}`;const id=await P(cb=>item.addFileAttachmentFromBase64Async(m[3],name,{isInline:true},cb));inserted.push(id);src[n]='cid:'+name}else src[n]=d}
+  await P(cb=>item.body.setAsync(makeHtml(src),{coercionType:Office.CoercionType.Html},cb));
+  if(S.subject&&item.subject&&item.subject.setAsync)await P(cb=>item.subject.setAsync(S.subject,cb));
+  if(S.rcp.length){const field=S.mode==='to'?item.to:item.bcc;if(field&&field.setAsync)await P(cb=>field.setAsync(S.rcp.slice(0,500),cb))}
+  toast((usedImg?'Pronto, como imagem. ':'Pronto. ')+(S.rcp.length?`${Math.min(S.rcp.length,500)} pessoa${S.rcp.length>1?'s':''} em ${S.mode==='to'?'Para':'Cco'}. Confira e clique em Enviar.`:'Coloque os destinatários e clique em Enviar.'));
+ }catch(e){console.error(e);toast('Não consegui inserir: '+(e&&e.message?e.message:'erro do Outlook'))}
+ finally{busyIns=false;btn.disabled=false;btn.textContent='Inserir no e-mail'}
+}
+$('#bInsert').onclick=insertMail;
+
+/* ---------- lista de destinatários ---------- */
+const EMG=/[a-z0-9._%+'-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}/gi,EMONE=/^[a-z0-9._%+'-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}$/i;
+function lots(){const out=[],n=Math.max(1,Math.min(500,+S.batch||450));for(let i=0;i<S.rcp.length;i+=n)out.push(S.rcp.slice(i,i+n));return out}
+function rcpSum(){const n=S.rcp.length;$('#rcpSum').textContent=n?`${n} ${n>1?'pessoas':'pessoa'} · ${S.mode==='bcc'?'Cco':'Para'}`:'Ninguém: use a lista ou o Outlook';if(typeof envNote==='function')try{envNote()}catch(e){}}
+function addEmails(text){const found=(text.match(EMG)||[]).map(e=>e.toLowerCase());const toks=text.split(/[\s,;<>"()\[\]]+/).filter(t=>t.includes('@')).map(t=>t.replace(/^mailto:/i,'').replace(/[.:]+$/,''));const bad=toks.filter(t=>!EMONE.test(t));
+ const set=new Set(S.rcp);let add=0,dup=0;for(const e of found){if(set.has(e))dup++;else{set.add(e);S.rcp.push(e);add++}}
+ persist();renderList();rcpSum();$('#lsMsg').textContent=(add?`${add} adicionado${add>1?'s':''}.`:'Nenhum e-mail novo encontrado.')+(dup?` ${dup} repetido${dup>1?'s':''} ignorado${dup>1?'s':''}.`:'')+(bad.length?` ${bad.length} não parece${bad.length>1?'m':''} e-mail válido: ${bad.slice(0,3).join(', ')}${bad.length>3?'…':''}`:'')}
+function renderList(){$('#lsCount').textContent=S.rcp.length;
+ const dm={};for(const e of S.rcp){const d=e.split('@')[1];dm[d]=(dm[d]||0)+1}
+ const box=$('#lsDoms');box.innerHTML='';Object.entries(dm).sort((a,b)=>b[1]-a[1]).slice(0,6).forEach(([d,c])=>{const sp=document.createElement('span');sp.textContent=`@${d} · ${c}`;box.append(sp)});
+ const q=$('#lsQ').value.trim().toLowerCase(),list=$('#lsList');list.innerHTML='';const arr=S.rcp.filter(e=>!q||e.includes(q));
+ if(!arr.length){list.innerHTML=`<div><span style="color:var(--mut)">${S.rcp.length?'Nada encontrado.':'A lista está vazia. Cole e-mails ao lado.'}</span></div>`}
+ for(const e of arr.slice(0,300)){const r=document.createElement('div');const sp=document.createElement('span');sp.textContent=e;const x=document.createElement('button');x.className='x';x.title='Tirar da lista';x.innerHTML=X(DEL);x.onclick=()=>{S.rcp.splice(S.rcp.indexOf(e),1);persist();renderList();rcpSum()};r.append(sp,x);list.append(r)}
+ if(arr.length>300){const r=document.createElement('div');r.innerHTML=`<span style="color:var(--mut)">e mais ${arr.length-300}. Use a busca.</span>`;list.append(r)}
+ $$('#lsMode button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.mode));$('#lsBatch').value=S.batch;
+ const L=lots(),lb=$('#lsLots');lb.innerHTML=L.length?'<span class="lbl">Copiar endereços (para colar no Outlook)</span>':'';
+ L.forEach((lot,k)=>{const d=document.createElement('div');d.className='lot';const sp=document.createElement('span');sp.textContent=`${L.length>1?`Lote ${k+1} · `:''}${lot.length} ${lot.length>1?'endereços':'endereço'}`;const b=document.createElement('button');b.className='sbtn';b.textContent='Copiar';b.onclick=()=>copyText(lot.join('; '),'Endereços copiados. Cole no campo '+(S.mode==='bcc'?'Cco':'Para')+' do Outlook.');d.append(sp,b);lb.append(d)})}
+async function copyText(t,msg){try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();toast(ok?msg:'Não consegui copiar. Selecione na lista e copie manualmente.')}}
+$('#bList').onclick=()=>{$('#lsMsg').textContent='';$('#lsQ').value='';renderList();renderLists();$('#mList').classList.add('on');setTimeout(()=>$('#lsIn').focus(),30)};
+$('#lsDone').onclick=()=>$('#mList').classList.remove('on');
+$('#mList').addEventListener('click',e=>{if(e.target.id==='mList')$('#mList').classList.remove('on')});
+$('#lsAdd').onclick=()=>{const t=$('#lsIn').value;if(!t.trim())return $('#lsIn').focus();addEmails(t);$('#lsIn').value=''};
+$('#lsFile').onclick=async()=>{const f=await pick('.csv,.txt,text/csv,text/plain');if(!f)return;try{addEmails(await f.text())}catch(e){toast('Não consegui ler o arquivo')}};
+$('#lsQ').oninput=renderList;
+$('#lsClear').onclick=()=>{if(!S.rcp.length)return;ask('Limpar a lista?',`Tira os ${S.rcp.length} destinatários deste e-mail. As listas salvas não mudam.`,()=>{S.rcp=[];persist();renderList();rcpSum()})};
+$('#lsMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.v;persist();renderList();rcpSum()};
+$('#lsBatch').oninput=e=>{const v=Math.round(+e.target.value);if(v>=1&&v<=500){S.batch=v;persist();renderList();rcpSum()}};
+let savedLists=[];try{savedLists=JSON.parse(localStorage.getItem('dmg-lists')||'[]')}catch(e){}
+function storeLists(){try{localStorage.setItem('dmg-lists',JSON.stringify(savedLists));return true}catch(e){toast('Sem espaço para salvar a lista');return false}}
+function renderLists(){const box=$('#lsSaved');box.innerHTML='';if(!savedLists.length){box.innerHTML='<p class="hint">Nenhuma ainda.</p>';return}
+ for(const l of savedLists){const it=document.createElement('div');it.className='it';const t=document.createElement('div');const b=document.createElement('b');b.textContent=l.name;const sm=document.createElement('small');sm.textContent=`${(l.emails||[]).length} e-mails`;t.append(b,sm);
+  const mk=(txt,fn,cls='sbtn')=>{const x=document.createElement('button');x.className=cls;x.textContent=txt;x.style.minHeight='36px';x.style.padding='0 12px';x.onclick=fn;return x};
+  const use=mk('Usar',()=>{S.rcp=[];addEmails((l.emails||[]).join(' '));$('#lsMsg').textContent=`Lista "${l.name}" carregada.`});
+  const plus=mk('Somar',()=>addEmails((l.emails||[]).join(' ')));
+  const del=document.createElement('button');del.className='x';del.title='Apagar lista';del.innerHTML=X(DEL);del.onclick=()=>ask(`Apagar a lista "${l.name}"?`,'Isso não pode ser desfeito.',()=>{savedLists=savedLists.filter(x=>x.id!==l.id);storeLists();renderLists();toast('Lista apagada')});
+  it.append(t,use,plus,del);box.append(it)}}
+$('#lsSave').onclick=async()=>{const name=$('#lsName').value.trim();if(!name)return $('#lsName').focus();if(!S.rcp.length)return toast('A lista está vazia');
+ const ex=savedLists.find(l=>l.name.toLowerCase()===name.toLowerCase());const go=()=>{const it={id:ex?ex.id:uid(),name,emails:[...S.rcp],updatedAt:Date.now()};savedLists=[it,...savedLists.filter(x=>x.id!==it.id)];if(storeLists()){$('#lsName').value='';renderLists();toast('Lista salva')}};
+ ex?ask(`Substituir "${ex.name}"?`,'Já existe uma lista com esse nome.',go):go()};
+
+/* ---------- rascunhos (neste computador) ---------- */
+function stripIcons(D){const o=clone(D);eachIcon(o.blocks,ic=>{delete ic.src;delete ic._key});o.blocks.forEach(k=>{delete k._timg;delete k._tkey;delete k._tw});return o}
+let drafts=[];try{drafts=JSON.parse(localStorage.getItem('dmg-drafts')||'[]')}catch(e){}
+function storeDrafts(){try{localStorage.setItem('dmg-drafts',JSON.stringify(drafts));return 'ok'}catch(e){return 'full'}}
+$('#bSave').onclick=()=>{const name=$('#svName').value.trim()||S.subject||'Sem nome';let o=stripIcons(S);o.name=name;const id=S.id&&drafts.some(d=>d.id===S.id&&d.name===name)?S.id:uid();
+ const put=json=>{drafts=[{id,name,json,updatedAt:Date.now()},...drafts.filter(d=>d.id!==id)];return storeDrafts()};
+ let res=put(JSON.stringify(o)),light=false;
+ if(res==='full'){const raw=JSON.stringify(o).replace(/"data:image\/(jpeg|png)[^"]*"/g,'""');res=put(raw);light=true}
+ if(res==='full'){drafts=drafts.filter(d=>d.id!==id);return toast('Sem espaço: apague rascunhos antigos')}
+ S.id=id;S.name=name;persist();$('#svName').value='';renderSaved();toast(light?'Salvo, mas sem as fotos: elas ocupam espaço demais aqui.':'Rascunho salvo')};
+function renderSaved(){const box=$('#lstR');box.innerHTML='';if(!drafts.length){box.innerHTML='<p class="hint">Nada salvo ainda. Os rascunhos ficam só neste computador.</p>';return}
+ const fmtD=t=>new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'short'});
+ for(const d of drafts){const it=document.createElement('div');it.className='it';const t=document.createElement('div');const b=document.createElement('b');b.textContent=d.name;const s=document.createElement('small');s.textContent=fmtD(d.updatedAt);t.append(b,s);
+  const op=document.createElement('button');op.className='sbtn';op.textContent='Abrir';op.style.minHeight='36px';op.onclick=()=>ask('Abrir "'+d.name+'"?','O e-mail atual será substituído na tela.',()=>{try{snap();const o=JSON.parse(d.json);S={rcp:[],mode:'bcc',batch:450,...o,id:d.id,name:d.name};sel=-1;full();view('mail');toast('Rascunho aberto')}catch(e){toast('Rascunho inválido')}});
+  const del=document.createElement('button');del.className='x';del.title='Apagar';del.innerHTML=X(DEL);del.onclick=()=>ask('Apagar "'+d.name+'"?','Isso não pode ser desfeito.',()=>{drafts=drafts.filter(x=>x.id!==d.id);storeDrafts();renderSaved()});
+  it.append(t,op,del);box.append(it)}}
+
+/* ---------- atalhos ---------- */
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.target.closest('input,textarea')){e.preventDefault();undo()}if(e.key==='Escape')$$('.modal.on').forEach(m=>m.classList.remove('on'))});
+$('#bUndo').onclick=undo;
+
+/* ---------- início ---------- */
+try{const tb=JSON.parse(localStorage.getItem('dmg-brand')||'null');if(tb){teamBrand={...DEF_BRAND,...tb};if(!hadLocal)S.brand=clone(teamBrand)}}catch(e){}
+try{icLib=JSON.parse(localStorage.getItem('dmg-icons')||'[]')}catch(e){}
+function fit(){const w=$('#wrap'),h=$('#host');const s=Math.min(1,(w.clientWidth||600)/600);h.style.transform=`scale(${s})`;w.style.height=Math.ceil(h.offsetHeight*s)+'px'}
+const ro=new ResizeObserver(fit);ro.observe($('#wrap'));ro.observe($('#host'));
+full();renderSaved();envNote();
+if(window.Office&&Office.onReady)Office.onReady(info=>{inOutlook=!!(info&&info.host===Office.HostType.Outlook);envNote()});
+}
+</script>
+</body>
+</html>
