@@ -362,7 +362,7 @@ const DEFAULTS={
  table:{title:'',head:'Loja | Horário | Responsável',rows:'Loja 1 | 10h às 22h | Nome\nLoja 2 | 9h às 21h | Nome'},
  footer:{text:'Comunicação Interna Dermage · Dúvidas? Responda este e-mail.'}
 };
-const DI=k=>'defaults/'+k+'.jpg';
+const DI=k=>'defaults/'+k+'.jpg?v=2';
 const TPL={
  lancamento:{n:'Lançamento de produto',k:'Produto',d:'Card do produto, cronograma, materiais e contato.',sub:'Chegou: nosso novo lançamento',pre:'Tudo o que você precisa saber para apresentar o produto.',b:()=>[
   B('header',{tag:'Lançamento'}),B('hero',{img:DI('lancamento')}),
