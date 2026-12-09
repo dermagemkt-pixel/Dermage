@@ -505,6 +505,16 @@ const TPL={
   B('button',{label:'Responder agora'}),
   B('callout',{icon:IC('shield',{bg:'P',fg:'W'}),text:'Ninguém da empresa vê respostas individuais.'}),
   B('footer',{text:'Gente & Gestão Dermage'})]},
+ helpdesk:{n:'Help Desk / suporte de TI',k:'TI',d:'Canais oficiais de suporte: WhatsApp, chamados e plantão.',sub:'Help Desk: nossos canais de suporte de TI',pre:'Saiba onde pedir ajuda para cada tipo de solicitação.',b:()=>[
+  B('header',{tag:'Help Desk'}),B('hero',{img:DI('helpdesk')}),
+  B('title',{kicker:'Suporte de TI',title:'Nossos canais de atendimento',text:'Olá, equipe! Para garantir que suas solicitações de TI sejam atendidas com agilidade e organização, reforçamos nossos canais oficiais de suporte.',asImg:'yes'}),
+  B('callout',{style:'soft',icon:IC('chat'),title:'WhatsApp (Help Desk)',text:'Para dúvidas rápidas e suporte imediato durante o horário comercial:\n**(21) 99562-6539**'}),
+  B('callout',{style:'soft',icon:IC('mail'),title:'Abertura de chamados',text:'Para solicitações técnicas, acessos e manutenções. O registro por e-mail é fundamental para o nosso controle:\n**servicedesk@dermage.com.br**'}),
+  B('callout',{style:'soft',icon:IC('clock'),title:'Plantão TI',text:'Exclusivo para emergências após as 19h e aos fins de semana:\n**(21) 2999-0995**'}),
+  B('links',{title:'Atalhos',items:[
+   {icon:IC('chat'),t:'Chamar no WhatsApp',d:'(21) 99562-6539',url:'https://wa.me/5521995626539'},
+   {icon:IC('mail'),t:'Abrir um chamado',d:'servicedesk@dermage.com.br',url:'mailto:servicedesk@dermage.com.br'}]}),
+  B('footer',{text:'Equipe de TI Dermage · Estamos aqui para ajudar você!'})]},
  sistema:{n:'Aviso de sistema',k:'TI',d:'O que para, quando volta e quem procurar.',sub:'Aviso: sistema fora do ar no sábado',pre:'Programe-se: o acesso fica indisponível por algumas horas.',b:()=>[
   B('header',{tag:'TI'}),B('hero',{img:DI('sistema')}),
   B('title',{title:'Manutenção no sistema',text:'O sistema ficará fora do ar para uma atualização.'}),
