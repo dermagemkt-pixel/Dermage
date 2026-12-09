@@ -330,9 +330,10 @@ const ICONS={
 const svgI=(k,sw=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${(ICONS[k]||ICONS.star).slice(1).map(d=>`<path d="${d}"/>`).join('')}</svg>`;
 
 /* ---------- estado ---------- */
-const DEF_BRAND={primary:'#FF881B',ink:'#2B2420',page:'#F3F3F3',logo:'logo-dermage.png'};
+const SLOGAN='#Feitade__Grandes__',GRAF='#4B4B4D',inkOf=b=>{const v=String(b&&b.ink||'').toUpperCase();return !v||v==='#2B2420'?GRAF:b.ink};
+const DEF_BRAND={primary:'#FF881B',ink:GRAF,page:'#F3F3F3',logo:'logo-dermage.png'};
 let teamBrand=null;
-const colOf=(t,b)=>({P:b.primary,S:'#F2F2F2',I:b.ink,W:'#FFFFFF'}[t]||(hex(t)?t:b.primary));
+const colOf=(t,b)=>({P:b.primary,S:'#F2F2F2',I:inkOf(b),W:'#FFFFFF'}[t]||(hex(t)?t:b.primary));
 const IC=(k,o={})=>({k,shape:'circle',bg:'W',fg:'P',w:2,txt:'',...o});
 const B=(type,o={})=>({id:uid(),type,...clone(DEFAULTS[type]),...o});
 const DEFAULTS={
@@ -564,7 +565,7 @@ let st;function persist(){dirty=true;clearTimeout(st);st=setTimeout(()=>{const r
 const RAT={'3:1':3,'16:9':16/9,'4:3':4/3,'1:1':1,'3:4':3/4,'4:5':.8};
 function fmt(t,ink){return esc(t).replace(/\*\*(.+?)\*\*/g,`<strong style="color:${ink};font-weight:600">$1</strong>`).split(/\n{2,}/).map(p=>p.replace(/\n/g,'<br>')).join('<br><br>')}
 function renderEmail(D,mode){
- const ex=mode==='export',b=D.brand,P=b.primary,Pd=P,I=b.ink,M=mix(b.ink,'#ffffff',.38),Sf='#F4F4F4',L='#E6E6E6',imgs=[];
+ const ex=mode==='export',b=D.brand,P=b.primary,Pd=P,I=inkOf(b),M=mix(inkOf(b),'#ffffff',.25),Sf='#F4F4F4',L='#E6E6E6',imgs=[];
  const F="'Suncoast HUM',Arial,Helvetica,sans-serif",F2="'Suncoast HUM',Arial,Helvetica,sans-serif";
  const T=(inner,pad)=>`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr><td style="padding:${pad};font-family:${F};color:${I}">${inner}</td></tr></table>`;
  const reg=o=>{imgs.push(o);return '__IMG_'+(imgs.length-1)+'__'};
@@ -579,7 +580,7 @@ function renderEmail(D,mode){
  const grid=(arr,n,gap,fn)=>{let o='';for(let i=0;i<arr.length;i+=n){const row=[];for(let j=0;j<n;j++){const k=i+j;row.push(k<arr.length?fn(arr[k],k):'')}o+=`<tr><td style="padding-bottom:${gap}px">${cols(row,gap)}</td></tr>`}return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${o}</table>`};
  const H2=t=>`<h2 style="margin:0 0 14px;font-family:${F};font-weight:500;font-size:20px;line-height:26px;color:${I}">${esc(t)}</h2>`;
  const R={
-  header:k=>`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${P}" style="background:${P};padding:22px 28px;font-family:${F}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td valign="middle">${b.logo?(ex?`<img src="${reg({src:b.logo,h:40,kind:'logo'})}" height="40" alt="Dermage" style="display:block;height:40px;width:auto;border:0">`:`<img src="${esc(b.logo)}" alt="Dermage" style="display:block;height:40px;width:auto">`):`<span style="font-family:${F};font-weight:600;font-size:28px;line-height:30px;color:#ffffff;letter-spacing:-0.5px">dermage</span>`}</td>${k.tag?`<td align="right" valign="middle"><span style="display:inline-block;border:1px solid #ffffff;border-radius:999px;padding:5px 14px;font-family:${F2};font-size:12px;line-height:16px;color:#ffffff">${esc(k.tag)}</span></td>`:''}</tr></table></td></tr></table>`,
+  header:k=>`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="hdr" bgcolor="${P}" style="background:${P};padding:22px 28px;font-family:${F}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td valign="middle" width="1" style="white-space:nowrap">${b.logo?(ex?`<img src="${reg({src:b.logo,h:40,kind:'logo'})}" height="40" alt="Dermage" class="hlg" style="display:block;height:40px;width:auto;border:0">`:`<img src="${esc(b.logo)}" alt="Dermage" class="hlg" style="display:block;height:40px;width:auto">`):`<span style="font-family:${F};font-weight:600;font-size:28px;line-height:30px;color:#ffffff;letter-spacing:-0.5px">dermage</span>`}</td>${(()=>{const sl=k.slogan===undefined?SLOGAN:k.slogan;return sl?`<td class="slg" valign="middle" style="padding:6px 0 0 14px;font-family:${F};font-size:13px;line-height:16px;color:#ffffff;white-space:nowrap;letter-spacing:.01em">${esc(sl).replace(/__(.+?)__/g,'<u style="text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px">$1</u>')}</td>`:''})()}${k.tag?`<td align="right" valign="middle"><span class="htg" style="display:inline-block;border:1px solid #ffffff;border-radius:999px;padding:5px 14px;white-space:nowrap;font-family:${F2};font-size:12px;line-height:16px;color:#ffffff">${esc(k.tag)}</span></td>`:''}</tr></table></td></tr></table>`,
   hero:k=>T(photo(k.img,552,k.ratio==='orig'?null:Math.round(552/RAT[k.ratio]),18,'img'),'24px 24px 0'),
   title:(k,i)=>{const t=k.asImg==='yes'&&k.title&&k._timg&&k._tkey===titleKey(k,D)?(ex?`<img src="${reg({src:k._timg,w:k._tw,kind:'png'})}" width="${k._tw}" alt="${esc(k.title)}" style="display:block;width:${k._tw}px;max-width:100%;height:auto;border:0">`:`<img src="${k._timg}" alt="${esc(k.title)}" style="display:block;width:${k._tw}px;max-width:100%;height:auto">`):`<h1 style="margin:0;font-family:${F};font-weight:500;font-size:30px;line-height:36px;color:${I}">${esc(k.title)}</h1>`;
    return T(`${k.kicker?`<p style="margin:0 0 8px;font-family:${F2};font-size:14px;line-height:18px;color:${Pd};font-weight:600">${esc(k.kicker)}</p>`:''}${t}${k.text?`<p style="margin:14px 0 0;font-size:17px;line-height:27px;color:${M}">${fmt(k.text,I)}</p>`:''}`,'30px 28px 10px')},
@@ -639,13 +640,13 @@ function renderEmail(D,mode){
  const body=D.blocks.map((k,i)=>`<tr><td${ex?` data-b="${i}"`:` data-i="${i}" class="${i===sel?'sel':''}"`} style="padding:0">${R[k.type]?R[k.type](k,i):''}</td></tr>`).join('')+(D.blocks.at(-1)?.type==='footer'?'':'<tr><td style="height:16px;font-size:0;line-height:0">&nbsp;</td></tr>');
  const card=`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${b.page}" style="background:${b.page}"><tr><td align="center" style="padding:28px 12px"><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:100%;max-width:600px;background:#ffffff;border-radius:24px;overflow:hidden;border-collapse:separate">${body}</table></td></tr></table>`;
  if(!ex)return {html:card,imgs};
- const doc=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="x-apple-disable-message-reformatting"><title>${esc(D.subject)}</title><style>body{margin:0;padding:0}img{-ms-interpolation-mode:bicubic}a{color:${Pd}}@media (max-width:620px){.col{display:block!important;width:100%!important;padding:0 0 14px 0!important}.sp{display:none!important}.box{padding:18px 16px!important;margin-bottom:12px!important}}</style><!--[if mso]><style>table,td,div,p,h1,h2,a,span{font-family:Arial,sans-serif!important}</style><![endif]--></head><body style="margin:0;padding:0;background:${b.page}">${D.pre?`<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent">${esc(D.pre)}&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>`:''}${card}</body></html>`;
+ const doc=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="x-apple-disable-message-reformatting"><title>${esc(D.subject)}</title><style>body{margin:0;padding:0}img{-ms-interpolation-mode:bicubic}a{color:${Pd}}@media (max-width:620px){.col{display:block!important;width:100%!important;padding:0 0 14px 0!important}.sp{display:none!important}.hdr{padding:18px 16px!important}.hlg{height:30px!important}.slg{font-size:10px!important;padding-left:8px!important;padding-top:4px!important}.htg{padding:4px 9px!important;font-size:10px!important}.box{padding:18px 16px!important;margin-bottom:12px!important}}</style><!--[if mso]><style>table,td,div,p,h1,h2,a,span{font-family:Arial,sans-serif!important}</style><![endif]--></head><body style="margin:0;padding:0;background:${b.page}">${D.pre?`<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent">${esc(D.pre)}&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>`:''}${card}</body></html>`;
  return {html:doc,imgs,frag:card};
 }
 
 /* ---------- títulos como imagem (fonte da marca em qualquer Outlook) ---------- */
-const titleKey=(k,D)=>k.title+'|'+D.brand.ink+'|w500';
-const bigKey=(k,D,n)=>{const st=k.style||'orange',c=n===1?(st==='orange'?'#ffffff':st==='light'?D.brand.primary:D.brand.ink):(st==='orange'?'#ffffff':D.brand.primary);return (n===1?k.title:(k.mode==='wait'?k.wait:k.date))+'|'+c+'|'+n+'|w400'};
+const titleKey=(k,D)=>k.title+'|'+inkOf(D.brand)+'|w500';
+const bigKey=(k,D,n)=>{const st=k.style||'orange',c=n===1?(st==='orange'?'#ffffff':st==='light'?D.brand.primary:inkOf(D.brand)):(st==='orange'?'#ffffff':D.brand.primary);return (n===1?k.title:(k.mode==='wait'?k.wait:k.date))+'|'+c+'|'+n+'|w400'};
 async function txtImg(text,color,fs,lh,W,wt=500){
  await document.fonts.load(`${wt} ${fs}px 'Suncoast HUM'`).catch(()=>{});
  const c=document.createElement('canvas'),x=c.getContext('2d'),fnt=`${wt} ${fs}px 'Suncoast HUM',Arial,sans-serif`;x.font=fnt;
@@ -658,7 +659,7 @@ async function titleImg(k,D){
  const W=552*2,fs=60,lh=72,c=document.createElement('canvas'),x=c.getContext('2d');
  x.font=`500 ${fs}px 'Suncoast HUM',Arial,sans-serif`;
  const lines=[];for(const para of k.title.split('\n')){let cur='';for(const w of para.split(/\s+/)){const t=cur?cur+' '+w:w;if(x.measureText(t).width>W&&cur){lines.push(cur);cur=w}else cur=t}lines.push(cur)}
- x.font=`500 ${fs}px 'Suncoast HUM',Arial,sans-serif`;c.width=Math.min(W,Math.ceil(Math.max(...lines.map(l=>x.measureText(l).width)))+8);c.height=lines.length*lh+16;x.font=`500 ${fs}px 'Suncoast HUM',Arial,sans-serif`;x.fillStyle=D.brand.ink;x.textBaseline='top';
+ x.font=`500 ${fs}px 'Suncoast HUM',Arial,sans-serif`;c.width=Math.min(W,Math.ceil(Math.max(...lines.map(l=>x.measureText(l).width)))+8);c.height=lines.length*lh+16;x.font=`500 ${fs}px 'Suncoast HUM',Arial,sans-serif`;x.fillStyle=inkOf(D.brand);x.textBaseline='top';
  lines.forEach((l,i)=>x.fillText(l,0,i*lh+6));return {src:c.toDataURL('image/png'),w:Math.round(c.width/2)};
 }
 
@@ -678,7 +679,7 @@ async function ensureAssets(){
  try{const todo=[];eachIcon(S.blocks,ic=>{const key=icKey(ic,S.brand);if(ic._key!==key||!ic.src)todo.push([ic,key])});
   for(const [ic,key] of todo){ic.src=await drawIcon(ic,S.brand);ic._key=key;ch=true}
   for(const k of S.blocks)if(k.type==='big'){const st=k.style||'orange';const k1=bigKey(k,S,1),k2=bigKey(k,S,2),bot=k.mode==='wait'?k.wait:k.date;
-   if(k.title&&k._bk1!==k1){const t=await txtImg(k.title,st==='orange'?'#ffffff':st==='light'?S.brand.primary:S.brand.ink,104,112,496*2,400);k._b1=t.src;k._w1=t.w;k._bk1=k1;ch=true}
+   if(k.title&&k._bk1!==k1){const t=await txtImg(k.title,st==='orange'?'#ffffff':st==='light'?S.brand.primary:inkOf(S.brand),104,112,496*2,400);k._b1=t.src;k._w1=t.w;k._bk1=k1;ch=true}
    if(bot&&k._bk2!==k2){const t=await txtImg(bot,st==='orange'?'#ffffff':S.brand.primary,84,92,496*2);k._b2=t.src;k._w2=t.w;k._bk2=k2;ch=true}}
   for(const k of S.blocks)if(k.type==='title'&&k.asImg==='yes'&&k.title){const key=titleKey(k,S);if(k._tkey!==key){const t=await titleImg(k,S);k._timg=t.src;k._tw=t.w;k._tkey=key;ch=true}}
  }finally{busyGen=false}
@@ -693,7 +694,7 @@ root.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(!t)ret
 
 /* ---------- seleção e inspetor ---------- */
 const SCH={
- header:[['tag','Etiqueta (ex.: Lançamento, Aviso)','text']],
+ header:[['tag','Etiqueta (ex.: Lançamento, Aviso)','text'],['slogan','Slogan ao lado da logo (__palavra__ = sublinhado; apague para tirar)','text']],
  hero:[['img','Foto','photo'],['ratio','Proporção','sel',[['16:9','Paisagem 16:9'],['4:3','4:3'],['1:1','Quadrada'],['4:5','Retrato 4:5'],['orig','Original']]]],
  title:[['kicker','Chamada acima do título (opcional)','text'],['title','Título','area'],['asImg','Título como imagem (mantém a fonte da marca em todo Outlook)','sel',[['yes','Sim'],['no','Não, texto normal']]],['text','Texto','area']],
  text:[['text','Texto (use **negrito**; linha em branco = novo parágrafo)','area']],
@@ -792,7 +793,7 @@ function syncEnv(){rcpSum();$('#eSub').value=S.subject||'';$('#ePre').value=S.pr
 [['#eSub','subject'],['#ePre','pre']].forEach(([s,k])=>{$(s).addEventListener('input',e=>{S[k]=e.target.value;persist()})});
 
 /* ---------- marca ---------- */
-function syncBrand(){const b=S.brand;[['P','primary'],['I','ink'],['B','page']].forEach(([s,k])=>{$('#c'+s).value=b[k];$('#c'+s+'h').value=b[k]});$('#logoRm').disabled=!b.logo}
+function syncBrand(){const b=S.brand;[['P','primary'],['I','ink'],['B','page']].forEach(([s,k])=>{const v=k==='ink'?inkOf(b):b[k];$('#c'+s).value=v;$('#c'+s+'h').value=v});$('#logoRm').disabled=!b.logo}
 [['P','primary'],['I','ink'],['B','page']].forEach(([s,k])=>{
  $('#c'+s).addEventListener('focus',snap);$('#c'+s).addEventListener('input',e=>{S.brand[k]=e.target.value;$('#c'+s+'h').value=e.target.value;preview();persist()});
  $('#c'+s+'h').addEventListener('input',e=>{const v=e.target.value.trim();if(hex(v)){S.brand[k]=v;$('#c'+s).value=v;preview();persist()}})});
