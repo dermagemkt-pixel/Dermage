@@ -327,6 +327,7 @@ const ICONS={
  smile:['sorriso',C(12,12,10),'M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01'],
  arrow:['seta','M5 12h14M12 5l7 7-7 7'],
  insta:['instagram','M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z',C(12,12,4),'M17.5 6.5h.01'],
+ tiktok:['tiktok','M16 3c.4 2.6 2.2 4.4 5 4.6','M16 3v12.5a4.5 4.5 0 1 1-4.5-4.5'],
  send:['compartilhar','M22 2 11 13','M22 2l-7 20-4-9-9-4 20-7z']
 };
 const svgI=(k,sw=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${(ICONS[k]||ICONS.star).slice(1).map(d=>`<path d="${d}"/>`).join('')}</svg>`;
@@ -442,6 +443,12 @@ const TPL={
   B('video',{caption:'Assista ao filme da campanha'}),
   B('beforeafter',{title:'Na loja',l1:'Vitrine',l2:'Ponto de venda'}),
   B('social'),
+  B('links',{title:'Siga também',items:[
+   {icon:IC('insta'),t:'Dermage Chile',d:'@dermagechile',url:'https://www.instagram.com/dermagechile/'},
+   {icon:IC('insta'),t:'Dermage Equador',d:'@dermage_ecuador',url:'https://www.instagram.com/dermage_ecuador/'},
+   {icon:IC('insta'),t:'Dermage Portugal',d:'@dermagiuspt',url:'https://www.instagram.com/dermagiuspt/'},
+   {icon:IC('insta'),t:'Dermage Paraguai',d:'@dermagepy',url:'https://www.instagram.com/dermagepy/'},
+   {icon:IC('tiktok'),t:'Dermage no TikTok',d:'@dermagebrasil',url:'https://www.tiktok.com/@dermagebrasil'}]}),
   B('links',{title:'Materiais da campanha'}),
   B('footer',{text:'Marketing Dermage'})]},
  horarios:{n:'Horários / escala',k:'Geral',d:'Tabela simples com um aviso em destaque.',sub:'Horários de fim de ano',pre:'Confira o funcionamento da sua unidade.',b:()=>[
