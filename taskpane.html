@@ -368,7 +368,7 @@ const DEFAULTS={
  table:{title:'',head:'Loja | Horário | Responsável',rows:'Loja 1 | 10h às 22h | Nome\nLoja 2 | 9h às 21h | Nome'},
  footer:{text:'Comunicação Interna Dermage · Dúvidas? Responda este e-mail.'}
 };
-const DI=k=>'defaults/'+k+'.jpg?v=2';
+const DI=k=>'defaults/'+k+'.jpg?v=3';
 const TPL={
  lancamento:{n:'Lançamento de produto',k:'Produto',d:'Card do produto, cronograma, materiais e contato.',sub:'Chegou: nosso novo lançamento',pre:'Tudo o que você precisa saber para apresentar o produto.',b:()=>[
   B('header',{tag:'Lançamento'}),B('hero',{img:DI('lancamento')}),
@@ -868,7 +868,7 @@ async function bake(m){
  x.fillStyle=m.bg||'#ffffff';x.fillRect(0,0,c.width,c.height);x.beginPath();if(m.circle)x.arc(c.width/2,c.height/2,c.width/2,0,Math.PI*2);else x.roundRect(0,0,c.width,c.height,m.r*k);x.clip();
  const s=Math.max(c.width/img.naturalWidth,c.height/img.naturalHeight),dw=img.naturalWidth*s,dh=img.naturalHeight*s;x.drawImage(img,(c.width-dw)/2,(c.height-dh)/2,dw,dh);
  if(m.play){const cx=c.width/2,cy=c.height/2,R=36*k;x.fillStyle='rgba(255,255,255,.94)';x.beginPath();x.arc(cx,cy,R,0,Math.PI*2);x.fill();x.fillStyle=m.play;x.beginPath();x.moveTo(cx-R*.28,cy-R*.42);x.lineTo(cx+R*.48,cy);x.lineTo(cx-R*.28,cy+R*.42);x.closePath();x.fill()}
- return c.toDataURL('image/jpeg',.86);
+ return c.toDataURL('image/jpeg',.94);
 }
 async function buildExport(){await ensureAssets();const r=renderEmail(S,'export');const out=[];for(const m of r.imgs){try{out.push(await bake(m))}catch(e){out.push(null)}}
  const fill=(s,fn)=>s.replace(/__IMG_(\d+)__/g,(_,n)=>fn(+n));return {r,out,fill}}
@@ -905,7 +905,7 @@ async function getFontCSS(){if(fontCSS!==null)return fontCSS;let css='';
  return fontCSS=css}
 async function rasterize(node,w,h,css,K){
  const ser=new XMLSerializer();const inner=[...node.childNodes].map(n=>ser.serializeToString(n)).join('');
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><style>${css}</style><foreignObject x="0" y="0" width="${w}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" style="width:${w}px;height:${h}px;margin:0;padding:0;background:#ffffff;line-height:normal">${inner}</div></foreignObject></svg>`;
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${Math.round(w*K)}" height="${Math.round(h*K)}" viewBox="0 0 ${w} ${h}"><style>${css}</style><foreignObject x="0" y="0" width="${w}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" style="width:${w}px;height:${h}px;margin:0;padding:0;background:#ffffff;line-height:normal">${inner}</div></foreignObject></svg>`;
  const img=await loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg));
  try{await img.decode()}catch(e){}
  await new Promise(r=>setTimeout(r,60));
@@ -934,7 +934,7 @@ async function buildImageEmail(){
   return slices.map((s,n)=>{const H=s.y1-s.y0,c=document.createElement('canvas');c.width=Math.round(s.w*K);c.height=Math.round(H*K);const x=c.getContext('2d'),RR=24*K,top=n===0,bot=n===slices.length-1;
    x.fillStyle=b.page;x.fillRect(0,0,c.width,c.height);x.save();x.beginPath();x.roundRect(0,0,c.width,c.height,[top?RR:0,top?RR:0,bot?RR:0,bot?RR:0]);x.clip();
    x.drawImage(s.canvas,0,Math.round(s.y0*K),c.width,c.height,0,0,c.width,c.height);x.restore();
-   return {data:c.toDataURL(s.photo?'image/jpeg':'image/png',.9),w:s.w,h:Math.round(H),href:s.href,alt:s.alt}})
+   return {data:c.toDataURL(s.photo?'image/jpeg':'image/png',.94),w:s.w,h:Math.round(H),href:s.href,alt:s.alt}})
  }finally{box.remove()}
 }
 function imageEmailHtml(list,src){const b=S.brand;
