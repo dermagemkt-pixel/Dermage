@@ -627,6 +627,7 @@ function renderEmail(D,mode){
     if(k.style==='arrow')return `<div style="${base};color:${Pd};font-size:18px">&rarr;</div>`;
     if(k.style==='icon')return icon(k.icon,26,'icon');
     if(k.style==='icons')return icon((k.items[n]||{}).icon,28,'items.'+n+'.icon');
+    if(k.style==='emoji')return `<div style="width:26px;font-size:20px;line-height:24px;text-align:center">${esc((k.items[n]||{}).e||'•')}</div>`;
     return `<div style="width:10px;height:10px;border-radius:5px;background:${P};margin:8px 8px 0"></div>`};
    const rows=k.items.map((x,n)=>`<tr><td valign="top" width="40" style="width:40px;padding:0 0 14px">${mk(n)}</td><td valign="top" style="padding:2px 0 14px;font-family:${F}"><div style="font-size:17px;line-height:24px;color:${I};font-weight:400">${esc(x.t)}</div>${x.d?`<div style="font-size:15px;line-height:22px;color:${M};margin-top:2px">${esc(x.d)}</div>`:''}</td></tr>`).join('');
    return T(`${k.title?`<h2 style="margin:0 0 14px;font-family:${F};font-weight:400;font-size:20px;line-height:26px;color:${I}">${esc(k.title)}</h2>`:''}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${rows}</table>`,'14px 28px 6px')},
@@ -718,6 +719,7 @@ const icKey=(ic,b)=>[ic.k,ic.txt,ic.shape,colOf(ic.bg,b),colOf(ic.fg,b),ic.w].jo
 function eachIcon(o,f){if(!o||typeof o!=='object')return;for(const [k,v] of Object.entries(o)){if(k==='icon'&&v&&typeof v==='object'&&('k' in v||'txt' in v))f(v);else if(typeof v==='object')eachIcon(v,f)}}
 let busyGen=false;
 async function ensureAssets(){
+ {const EM={'☀️':'sun','💦':'drop','🧴':'sparkles','🌊':'shield','⚡':'clock','🧪':'flask'};for(const k of S.blocks)if(k.type==='bullets'&&k.style==='emoji'){k.style='icons';for(const x of k.items||[]){x.icon=x.icon||IC(EM[x.e]||'check',{shape:'none'});delete x.e}}}
  if(busyGen)return;busyGen=true;let ch=false;
  try{const todo=[];eachIcon(S.blocks,ic=>{const key=icKey(ic,S.brand);if(ic._key!==key||!ic.src)todo.push([ic,key])});
   for(const [ic,key] of todo){ic.src=await drawIcon(ic,S.brand);ic._key=key;ch=true}
