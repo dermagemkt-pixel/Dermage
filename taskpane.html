@@ -374,13 +374,15 @@ const DEFAULTS={
 };
 const DI=k=>'defaults/'+k+'.jpg?v=3';
 const TPL={
- lancamento:{n:'Lançamento de produto',k:'Produto',d:'Card do produto, cronograma, materiais e contato.',sub:'Chegou: nosso novo lançamento',pre:'Tudo o que você precisa saber para apresentar o produto.',b:()=>[
+ lancamento:{n:'Lançamento de produto',k:'Produto',d:'Texto de apresentação, destaque, card do produto, volume, preço e código.',sub:'Lançamento: Photoage Wet Body FPS 50',pre:'O nosso Wet evoluiu: mais proteção e praticidade para o verão.',b:()=>[
   B('header',{tag:'Lançamento'}),B('hero',{img:DI('lancamento')}),
-  B('title',{kicker:'Novidade Dermage',title:'Nome do lançamento chega às lojas',text:'Apresente aqui o produto em duas ou três frases: para quem é, o que resolve e quando chega.',asImg:'yes'}),
-  B('product'),
-  B('timeline',{title:'Cronograma do lançamento'}),
-  B('links',{title:'Materiais para as lojas'}),
-  B('contact',{title:'Dúvidas sobre o lançamento?'}),
+  B('title',{kicker:'Lançamento',title:'O nosso Photoage Wet evoluiu!',text:'',asImg:'yes'}),
+  B('text',{text:'Bom dia, time!! ☀️\n\nVocês sabiam que o mercado de proteção solar segue crescendo, com os protetores corporais também em alta? Com o verão chegando, temos uma renovação que combina com tudo o que a estação pede: proteção, praticidade e bons momentos em família! 🏖️\n\nO nosso Photoage Wet evoluiu! Agora **Photoage Wet Body FPS 50**, ele chega com FPS maior e embalagem renovada e mais prática, para acompanhar a rotina de férias, praia e atividades ao ar livre.\n\nA combinação de alta proteção UVA/UVB com a facilidade do spray torna a aplicação e a reaplicação mais simples, acompanhando os planos de verão dos nossos clientes!'}),
+  B('callout',{style:'soft',icon:IC('drop'),title:'E a praticidade continua na hora de usar',text:'Ele pode ser aplicado diretamente sobre a pele molhada ou seca! Com fórmula oil free, secagem rápida e resistência à água e ao suor, é aquele cuidado para ter sempre por perto e levar na bolsa de praia! 🏖️'}),
+  B('product',{img:'',line:'Photoage',name:'Photoage Wet Body FPS 50',items:[{t:'Alta proteção UVA/UVB em spray'},{t:'Aplica na pele molhada ou seca'},{t:'Oil free, secagem rápida, resistente à água e ao suor'}],date:'O nosso Wet evoluiu ☀️'}),
+  B('numbers',{title:'',items:[{n:'200 mL',l:'Volume'},{n:'R$ 99,90',l:'Preço'},{n:'15810',l:'Código do produto'}]}),
+  B('callout',{style:'soft',icon:IC('book'),title:'Treinamento do produto',text:'Segue em anexo o treinamento completo do produto.'}),
+  B('text',{text:'**Boas vendas!!** 🧡'}),
   B('footer',{text:'Marketing e Produto Dermage · Dúvidas? Responda este e-mail.'})]},
  boasvindas:{n:'Boas-vindas',k:'RH',d:'Novos colaboradores com foto, cargo e primeiros passos.',sub:'Boas-vindas aos novos talentos da Dermage',pre:'Conheça quem chegou ao time neste mês.',b:()=>[
   B('header',{tag:'Gente & Gestão'}),B('hero',{img:DI('boasvindas')}),
