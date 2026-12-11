@@ -130,6 +130,10 @@ h3:first-child{margin-top:4px}
   <button class="sbtn f" id="brandSave" style="width:100%">Usar esta marca como padrão</button>
   <h3>Envio</h3>
   <label class="row" style="gap:10px;align-items:flex-start;cursor:pointer"><input type="checkbox" id="asImg" style="width:22px;height:22px;margin:2px 0 0;accent-color:var(--o)"><span><b style="font-weight:600">Enviar tudo como imagem</b><br><small style="color:var(--mut)">O e-mail fica idêntico ao editor, com a fonte da marca em qualquer Outlook. Botões e links continuam clicáveis. Desligue para mandar como texto.</small></span></label>
+  <h3>Fotos do Teams</h3>
+  <p class="hint">Para o modelo Aniversariantes puxar as fotos de perfil, cole aqui o ID do aplicativo registrado no Entra ID.</p>
+  <div class="row"><input class="inp" id="graphId" placeholder="ID do aplicativo (client ID)"><button class="sbtn f" id="graphSave">Salvar</button></div>
+  <button class="sbtn" id="graphTest" style="width:100%;margin-top:8px">Testar com a minha foto</button>
   <h3>Outros</h3>
   <button class="sbtn" id="bHtml" style="width:100%">Baixar o HTML do e-mail</button>
 </section>
@@ -772,7 +776,7 @@ function field(k,f,path){const [key,label,type,opts,cond]=f;if(cond&&!cond(k))re
 function inspector(){const el=$('#insp');const k=S.blocks[sel];
  if(!k){el.classList.remove('on');el.innerHTML=`<div class="empty">${svgI('sparkles',1.6)}Clique em um bloco do e-mail para editar.<br>Para incluir algo novo, use a aba Blocos.</div>`;return}
  el.classList.add('on');
- el.innerHTML=`<div class="ih"><b>${NAMES[k.type]}</b><button class="x" title="Subir bloco" data-b="up">${X(UP)}</button><button class="x" title="Descer bloco" data-b="down">${X(DN)}</button><button class="x" title="Duplicar" data-b="dup">${X(DUP)}</button><button class="x" title="Excluir bloco" data-b="del">${X(DEL)}</button><button class="x closeS" title="Fechar" data-b="close">${X('M6 9l6 6 6-6')}</button></div>${SCH[k.type].map(f=>field(k,f,'')).join('')||'<p class="hint">Este bloco não tem opções.</p>'}`}
+ el.innerHTML=`<div class="ih"><b>${NAMES[k.type]}</b><button class="x" title="Subir bloco" data-b="up">${X(UP)}</button><button class="x" title="Descer bloco" data-b="down">${X(DN)}</button><button class="x" title="Duplicar" data-b="dup">${X(DUP)}</button><button class="x" title="Excluir bloco" data-b="del">${X(DEL)}</button><button class="x closeS" title="Fechar" data-b="close">${X('M6 9l6 6 6-6')}</button></div>${impPanel(k)}${SCH[k.type].map(f=>field(k,f,'')).join('')||'<p class="hint">Este bloco não tem opções.</p>'}`}
 function select(i){sel=i;inspector();preview()}
 function full(){inspector();preview();syncEnv();syncBrand();persist()}
 
@@ -781,6 +785,8 @@ insp.addEventListener('focusin',e=>{if(e.target.dataset.p)snap()});
 insp.addEventListener('input',e=>{const p=e.target.dataset.p;if(!p||e.target.dataset.s)return;setP(S.blocks[sel],p,e.target.value);preview();persist()});
 insp.addEventListener('change',e=>{const p=e.target.dataset.p;if(!p||!e.target.dataset.s)return;setP(S.blocks[sel],p,e.target.value);inspector();preview();persist()});
 insp.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const k=S.blocks[sel],d=t.dataset;
+ if(d.imp){importBirthdays(sel);return}
+ if(d.impt){bdayModel();return}
  if(d.b){if(d.b==='close'){sel=-1;inspector();preview();return}snap();const A=S.blocks;
   if(d.b==='up'&&sel>0){[A[sel-1],A[sel]]=[A[sel],A[sel-1]];sel--}
   else if(d.b==='down'&&sel<A.length-1){[A[sel+1],A[sel]]=[A[sel],A[sel+1]];sel++}
@@ -802,6 +808,72 @@ insp.addEventListener('drop',e=>{const z=e.target.closest('[data-drop]');if(!z)r
 let assets=null,downloads=null,db=null,user=null,canWrite=true;
 function pick(accept){return new Promise(ok=>{const f=$('#file');f.value='';f.accept=accept;f.onchange=()=>ok(f.files[0]||null);f.click()})}
 async function uploadTo(i,path,kind){const f=await pick('image/*');if(f)applyFile(i,path,f,kind)}
+const TEAMS=true;
+/* ===== Aniversariantes: importar planilha (.xlsx/.csv) e fotos do Teams ===== */
+const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const capM=m=>MESES[m-1][0].toUpperCase()+MESES[m-1].slice(1);
+const unacc=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'');
+const normH=s=>unacc(s).toLowerCase().replace(/[^a-z]/g,'');
+const defMonth=()=>{const d=new Date();return d.getDate()>=20?(d.getMonth()+1)%12+1:d.getMonth()+1};
+async function unzipX(buf){const dv=new DataView(buf),u8=new Uint8Array(buf);let e=u8.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('Não consegui abrir a planilha. Salve como .xlsx ou .csv.');
+ const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const ent={};
+ for(let i=0;i<n;i++){const meth=dv.getUint16(p+10,true),csz=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);ent[new TextDecoder().decode(u8.subarray(p+46,p+46+nl))]={meth,csz,lo};p+=46+nl+xl+cl}
+ const get=async name=>{const f=ent[name];if(!f)return null;const s=f.lo+30+dv.getUint16(f.lo+26,true)+dv.getUint16(f.lo+28,true),data=u8.subarray(s,s+f.csz);if(f.meth===0)return new TextDecoder().decode(data);return await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()};
+ return {get,names:Object.keys(ent)}}
+async function readXlsx(buf){const z=await unzipX(buf),P=new DOMParser(),X=s=>P.parseFromString(s,'application/xml'),T=(el,t)=>[...el.getElementsByTagName(t)];
+ const ssx=await z.get('xl/sharedStrings.xml');const ss=ssx?T(X(ssx),'si').map(si=>T(si,'t').map(t=>t.textContent).join('')):[];
+ let sheet=null;try{const wb=X(await z.get('xl/workbook.xml')),s0=T(wb,'sheet')[0],rid=s0.getAttribute('r:id')||s0.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');for(const r of T(X(await z.get('xl/_rels/workbook.xml.rels')),'Relationship'))if(r.getAttribute('Id')===rid)sheet='xl/'+r.getAttribute('Target').replace(/^\/?(xl\/)?/,'')}catch(e){}
+ const sx=(sheet&&await z.get(sheet))||await z.get(z.names.filter(n=>/^xl\/worksheets\/[^/]+\.xml$/.test(n)).sort()[0]);if(!sx)throw new Error('A planilha está vazia.');
+ const rows=[];for(const r of T(X(sx),'row')){const row=[];for(const c of T(r,'c')){const ref=(c.getAttribute('r')||'').replace(/\d+/g,'');const col=ref?ref.split('').reduce((a,ch)=>a*26+ch.charCodeAt(0)-64,0)-1:row.length;const t=c.getAttribute('t'),v=T(c,'v')[0];
+  row[col]=t==='s'?ss[+(v&&v.textContent)]:t==='inlineStr'?T(c,'t').map(x=>x.textContent).join(''):(t==='str'||t==='b'||t==='e')?(v?v.textContent:''):(v&&v.textContent!==''?Number(v.textContent):'')}rows.push(row)}
+ return rows}
+function readCsv(txt){txt=txt.replace(/^﻿/,'');const l0=txt.split(/\r?\n/)[0];const d=(l0.match(/;/g)||[]).length>=(l0.match(/,/g)||[]).length?';':',';const rows=[];let row=[],cur='',q=false;
+ for(let i=0;i<txt.length;i++){const ch=txt[i];if(q){if(ch==='"'){if(txt[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}else if(ch==='"')q=true;else if(ch===d){row.push(cur);cur=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&txt[i+1]==='\n')i++;row.push(cur);rows.push(row);row=[];cur=''}else cur+=ch}
+ if(cur||row.length){row.push(cur);rows.push(row)}return rows}
+function dayMonth(v){if(v===''||v==null)return null;
+ if(typeof v==='number'&&isFinite(v)){const d=new Date(Math.round((v-25569)*864e5));return {d:d.getUTCDate(),m:d.getUTCMonth()+1}}
+ const s=unacc(v).trim().toLowerCase();let m;
+ if(m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))return {d:+m[3],m:+m[2]};
+ if(m=s.match(/^(\d{1,2})\s*[\/\-.]\s*(\d{1,2})/))return {d:+m[1],m:+m[2]};
+ if(/^\d+(\.\d+)?$/.test(s))return dayMonth(Number(s));
+ if(m=s.match(/^(\d{1,2})\s*(de\s*)?([a-z]{3})/)){const i=MESES.map(x=>unacc(x).slice(0,3)).indexOf(m[3]);if(i>=0)return {d:+m[1],m:i+1}}
+ return null}
+function sheetPeople(rows){let h=-1,ci={};
+ for(let i=0;i<Math.min(rows.length,15);i++){const H=(rows[i]||[]).map(normH);const f=(...ks)=>{for(const k of ks){const j=H.findIndex(x=>x&&x.startsWith(k));if(j>=0)return j}return -1};
+  const n=f('nome','name','colaborador'),d=f('aniversario','niver','nascimento','datadenascimento','birthday','dataniver');if(n>=0&&d>=0){h=i;ci={n,d,e:f('email','mail'),a:f('area','setor','departamento','time','cargo'),at:f('ativo','status')};break}}
+ if(h<0)throw new Error('Não achei as colunas "Nome" e "Aniversário" na planilha.');
+ const out=[];for(const r of rows.slice(h+1)){if(!r)continue;const name=String(r[ci.n]??'').trim();if(!name||/apague esta linha/i.test(name))continue;
+  if(ci.at>=0){const a=normH(r[ci.at]);if(/^(nao|n|inativo|false|desligado|desligada)$/.test(a))continue}
+  const dm=dayMonth(r[ci.d]);if(!dm||dm.m<1||dm.m>12||dm.d<1||dm.d>31)continue;
+  out.push({name,email:ci.e>=0?String(r[ci.e]??'').trim():'',area:ci.a>=0?String(r[ci.a]??'').trim():'',d:dm.d,m:dm.m})}
+ return out}
+function initialsAvatar(name,brand){const c=document.createElement('canvas');c.width=c.height=480;const x=c.getContext('2d');x.fillStyle=brand.primary;x.fillRect(0,0,480,480);
+ const w=String(name).trim().split(/\s+/).filter(Boolean);const t=((w[0]||'?')[0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase();
+ x.fillStyle='#ffffff';x.font="500 176px 'Suncoast HUM',Arial,sans-serif";x.textAlign='center';x.textBaseline='middle';x.fillText(t,240,252);return c.toDataURL('image/jpeg',.92)}
+/* Fotos do Teams via Microsoft Graph (só no complemento do Outlook, com o app registrado no Entra ID) */
+const GRAPH_CLIENT_ID='';
+const graphId=()=>{try{return localStorage.getItem('dmg-graph-id')||GRAPH_CLIENT_ID}catch(e){return GRAPH_CLIENT_ID}};
+let _pca=null;
+async function graphToken(){const id=graphId();if(!id)throw new Error('Falta o ID do aplicativo (Ajustes > Fotos do Teams).');
+ if(!_pca){const msal=await import('https://cdn.jsdelivr.net/npm/@azure/msal-browser@4/+esm');_pca=await msal.createNestablePublicClientApplication({auth:{clientId:id,authority:'https://login.microsoftonline.com/organizations'}})}
+ const req={scopes:['User.ReadBasic.All']};try{return (await _pca.acquireTokenSilent(req)).accessToken}catch(e){return (await _pca.acquireTokenPopup(req)).accessToken}}
+async function graphPhoto(path,tok){for(const s of ['photos/240x240/$value','photo/$value']){const r=await fetch(`https://graph.microsoft.com/v1.0/${path}/${s}`,{headers:{Authorization:'Bearer '+tok}});if(r.ok){const b=await r.blob();return await new Promise(ok=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.readAsDataURL(b)})}if(r.status!==404)break}return ''}
+const impPanel=k=>k.type!=='people'?'':`<div class="itm" style="margin:4px 0 16px;padding:12px;border-color:var(--o)"><span class="lbl" style="margin-top:0">Importar aniversariantes da planilha</span><p class="hint" style="margin:2px 0 10px">Colunas: Nome, Aniversário (dia/mês) e, se quiser, E-mail e Área. Aceita .xlsx ou .csv. Os nomes entram em ordem de data.</p><label class="lbl" for="impM">Mês</label><select class="inp" id="impM">${MESES.map((x,j)=>`<option value="${j+1}"${j+1===defMonth()?' selected':''}>${capM(j+1)}</option>`).join('')}</select>${TEAMS?`<label class="row" style="gap:8px;margin:10px 0 0;cursor:pointer;align-items:flex-start"><input type="checkbox" id="impPh"${graphId()?' checked':' disabled'} style="width:18px;height:18px;margin:2px 0 0;accent-color:var(--o)"><span style="font-size:14px">Puxar as fotos do Teams${graphId()?'':'<br><small style="color:var(--mut)">Configure em Ajustes > Fotos do Teams</small>'}</span></label>`:''}<p class="hint" style="margin:8px 0 10px">Quem não tiver foto entra com as iniciais na cor da marca.</p><div class="row"><button class="sbtn f" data-imp="1">Importar planilha</button><button class="sbtn" data-impt="1">Planilha modelo</button></div></div>`;
+async function importBirthdays(i){const k=S.blocks[i];const m=+(($('#impM')||{}).value||defMonth());const wantPh=TEAMS&&!!($('#impPh')||{}).checked;
+ const f=await pick('.xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');if(!f)return;
+ try{const rows=/\.csv$/i.test(f.name)||/csv/.test(f.type)?readCsv(await f.text()):await readXlsx(await f.arrayBuffer());
+  const list=sheetPeople(rows).filter(p=>p.m===m).sort((a,b)=>a.d-b.d||a.name.localeCompare(b.name,'pt'));
+  if(!list.length)return toast(`Ninguém faz aniversário em ${MESES[m-1]} nessa planilha.`);
+  let tok=null,nf=0;if(wantPh){try{toast('Buscando as fotos do Teams…');tok=await graphToken()}catch(e){console.warn(e);toast('Não consegui acessar o Teams agora. Usei as iniciais.')}}
+  const items=[];for(const p of list){let img='';if(tok&&p.email){try{img=await graphPhoto('users/'+encodeURIComponent(p.email),tok)}catch(e){console.warn(e)}}if(!img){img=initialsAvatar(p.name,S.brand);nf++}
+   items.push({img,name:p.name,role:p.area,note:String(p.d).padStart(2,'0')+'/'+String(m).padStart(2,'0')})}
+  snap();k.items=items;
+  for(const b of S.blocks)if(b.type==='title'&&/aniversariante/i.test(b.title||''))b.kicker=capM(m);
+  if(/aniversariante/i.test(S.subject||'')||!S.subject)S.subject='Aniversariantes de '+MESES[m-1];
+  full();toast(`${items.length} aniversariante${items.length>1?'s':''} de ${MESES[m-1]}${tok&&nf?` (${nf} sem foto no Teams)`:''}`)
+ }catch(e){console.warn(e);toast(e.message||'Não consegui ler a planilha')}}
+async function bdayModel(){try{const r=await fetch('modelos/colaboradores.xlsx');if(!r.ok)throw 0;save('Colaboradores Dermage.xlsx',await r.blob())}catch(e){toast('Não consegui baixar a planilha modelo agora')}}
+
 async function processFile(f,kind){
  if(!/^image\//.test(f.type))throw new Error('Envie uma imagem (JPG, PNG ou SVG).');
  const u=URL.createObjectURL(f);let img;try{img=await loadImg(u)}finally{URL.revokeObjectURL(u)}
@@ -902,6 +974,8 @@ $('#pClose').onclick=()=>$('#mPaste').classList.remove('on');
 let inOutlook=false,inserted=[],busyIns=false;
 function envNote(){const n=$('#envNote');if(!inOutlook)n.textContent='Fora do Outlook: dá para montar o e-mail, mas o botão Inserir só funciona dentro de uma mensagem nova do Outlook.';else if(S.rcp.length>500)n.textContent=`A lista tem ${S.rcp.length} pessoas: o Microsoft 365 aceita até 500 por mensagem. Só as primeiras 500 vão entrar.`;else n.textContent=''}
 const P=fn=>new Promise((ok,no)=>fn(res=>res.status===Office.AsyncResultStatus.Succeeded?ok(res.value):no(res.error||new Error('falhou'))));
+$('#graphId').value=graphId();$('#graphSave').onclick=()=>{const v=$('#graphId').value.trim();try{v?localStorage.setItem('dmg-graph-id',v):localStorage.removeItem('dmg-graph-id')}catch(e){}_pca=null;toast(v?'ID salvo':'ID removido')};
+$('#graphTest').onclick=async()=>{try{toast('Conectando ao Microsoft 365…');const t=await graphToken();const ph=await graphPhoto('me',t);toast(ph?'Funcionou! Sua foto do Teams foi encontrada.':'Conectou, mas você não tem foto no Teams.')}catch(e){console.warn(e);toast('Não conectou: '+(e.errorCode||e.message||'erro'))}};
 let asImg=true;try{asImg=localStorage.getItem('dmg-asimg')!=='0'}catch(e){}
 $('#asImg').checked=asImg;$('#asImg').onchange=e=>{asImg=e.target.checked;try{localStorage.setItem('dmg-asimg',asImg?'1':'0')}catch(_){}toast(asImg?'O e-mail vai como imagem':'O e-mail vai como texto')};
 
