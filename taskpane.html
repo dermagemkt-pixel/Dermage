@@ -379,7 +379,8 @@ const TPL={
   B('title',{kicker:'Lançamento',title:'O nosso Photoage Wet evoluiu!',text:'',asImg:'yes'}),
   B('text',{text:'Bom dia, time!! ☀️\n\nVocês sabiam que o mercado de proteção solar segue crescendo, com os protetores corporais também em alta? Com o verão chegando, temos uma renovação que combina com tudo o que a estação pede: proteção, praticidade e bons momentos em família! 🏖️\n\nO nosso Photoage Wet evoluiu! Agora **Photoage Wet Body FPS 50**, ele chega com FPS maior e embalagem renovada e mais prática, para acompanhar a rotina de férias, praia e atividades ao ar livre.\n\nA combinação de alta proteção UVA/UVB com a facilidade do spray torna a aplicação e a reaplicação mais simples, acompanhando os planos de verão dos nossos clientes!'}),
   B('callout',{style:'soft',icon:IC('drop'),title:'E a praticidade continua na hora de usar',text:'Ele pode ser aplicado diretamente sobre a pele molhada ou seca! Com fórmula oil free, secagem rápida e resistência à água e ao suor, é aquele cuidado para ter sempre por perto e levar na bolsa de praia! 🏖️'}),
-  B('product',{img:'',line:'Photoage',name:'Photoage Wet Body FPS 50',items:[{t:'Alta proteção UVA/UVB em spray'},{t:'Aplica na pele molhada ou seca'},{t:'Oil free, secagem rápida, resistente à água e ao suor'}],date:'O nosso Wet evoluiu ☀️'}),
+  B('product',{img:'',line:'Photoage',name:'Photoage Wet Body FPS 50',items:[{t:'O nosso Wet evoluiu para levar mais proteção e praticidade ao verão de toda a família!'}],date:''}),
+  B('bullets',{title:'Benefícios e ativos',style:'emoji',items:[{e:'☀️',t:'Alta proteção UVA/UVB, FPS 50',d:''},{e:'💦',t:'Aplica na pele molhada ou seca',d:''},{e:'🧴',t:'Spray prático, fácil de aplicar e reaplicar',d:''},{e:'🌊',t:'Resistente à água e ao suor',d:''},{e:'⚡',t:'Secagem rápida e fórmula oil free',d:''},{e:'🧪',t:'Ativos: [preencha os ativos do produto]',d:''}]}),
   B('numbers',{title:'',items:[{n:'200 mL',l:'Volume'},{n:'R$ 99,90',l:'Preço'},{n:'15810',l:'Código do produto'}]}),
   B('callout',{style:'soft',icon:IC('book'),title:'Treinamento do produto',text:'Segue em anexo o treinamento completo do produto.'}),
   B('text',{text:'**Boas vendas!!** 🧡'}),
@@ -625,6 +626,7 @@ function renderEmail(D,mode){
     if(k.style==='check')return `<div style="${base};background:${Sf};color:${Pd}">&#10003;</div>`;
     if(k.style==='arrow')return `<div style="${base};color:${Pd};font-size:18px">&rarr;</div>`;
     if(k.style==='icon')return icon(k.icon,26,'icon');
+    if(k.style==='emoji')return `<div style="width:26px;font-size:20px;line-height:24px;text-align:center">${esc((k.items[n]||{}).e||'•')}</div>`;
     return `<div style="width:10px;height:10px;border-radius:5px;background:${P};margin:8px 8px 0"></div>`};
    const rows=k.items.map((x,n)=>`<tr><td valign="top" width="40" style="width:40px;padding:0 0 14px">${mk(n)}</td><td valign="top" style="padding:2px 0 14px;font-family:${F}"><div style="font-size:17px;line-height:24px;color:${I};font-weight:400">${esc(x.t)}</div>${x.d?`<div style="font-size:15px;line-height:22px;color:${M};margin-top:2px">${esc(x.d)}</div>`:''}</td></tr>`).join('');
    return T(`${k.title?`<h2 style="margin:0 0 14px;font-family:${F};font-weight:400;font-size:20px;line-height:26px;color:${I}">${esc(k.title)}</h2>`:''}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${rows}</table>`,'14px 28px 6px')},
@@ -739,7 +741,7 @@ const SCH={
  hero:[['img','Foto','photo'],['ratio','Proporção','sel',[['16:9','Paisagem 16:9'],['4:3','4:3'],['1:1','Quadrada'],['4:5','Retrato 4:5'],['orig','Original']]]],
  title:[['kicker','Chamada acima do título (opcional)','text'],['title','Título','area'],['asImg','Título como imagem (mantém a fonte da marca em todo Outlook)','sel',[['yes','Sim'],['no','Não, texto normal']]],['text','Texto','area']],
  text:[['text','Texto (use **negrito**; linha em branco = novo parágrafo)','area']],
- bullets:[['title','Título (opcional)','text'],['style','Marcador','sel',[['dot','Ponto'],['num','Números'],['check','Check'],['arrow','Seta'],['icon','Ícone']]],['icon','Ícone do marcador','icon',null,k=>k.style==='icon'],['items','Itens','items',[['t','Texto','text'],['d','Detalhe (opcional)','text']]]],
+ bullets:[['title','Título (opcional)','text'],['style','Marcador','sel',[['dot','Ponto'],['num','Números'],['check','Check'],['arrow','Seta'],['icon','Ícone'],['emoji','Emoji']]],['icon','Ícone do marcador','icon',null,k=>k.style==='icon'],['items','Itens','items',[['e','Emoji (no marcador Emoji)','text'],['t','Texto','text'],['d','Detalhe (opcional)','text']]]],
  iconlist:[['cols','Colunas','sel',[['1','1 por linha'],['2','2 por linha'],['3','3 por linha']]],['items','Itens','items',[['icon','Ícone','icon'],['t','Título','text'],['d','Texto','area']]]],
  imagetext:[['img','Foto','photo'],['side','Foto do lado','sel',[['left','Esquerdo'],['right','Direito']]],['title','Título','text'],['text','Texto','area'],['linkLabel','Texto do link (opcional)','text'],['link','Link (https://…)','text']],
  gallery:[['img1','Foto 1','photo'],['img2','Foto 2','photo'],['ratio','Proporção','sel',[['1:1','Quadradas'],['4:5','Retrato'],['4:3','Paisagem']]]],
