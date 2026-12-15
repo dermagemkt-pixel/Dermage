@@ -470,6 +470,16 @@ const TPL={
   B('text',{text:'As regras de horas extras (limite máximo de 2h por dia), banco de horas e acordos de compensação assinados, continuam vigentes. No entanto, far-se-á necessária a assinatura de um **termo aditivo simples** ao contrato de trabalho formalizando a redução de jornada semanal.\n\nOs gestores vão confirmar com cada equipe o novo horário de saída. Dúvidas podem ser enviadas ao DP pelo **dp@dermage.com.br**'}),
   B('button',{label:'Falar com o DP',url:'mailto:dp@dermage.com.br',align:'center'}),
   B('footer',{text:'Equipes DP & RH'})]},
+ ponto:{n:'Fechamento e auditoria de ponto',k:'RH',d:'Cronograma de ajustes, responsabilidades do colaborador e do gestor.',sub:'Fechamento do ponto de outubro: prazo para ajustes e aprovações',pre:'Ajustes e aprovações no sistema até 05/11, às 18h.',b:()=>[
+  B('header',{tag:'DP & RH'}),B('hero',{img:DI('ponto')}),
+  B('title',{kicker:'Comunicado importante',title:'Fechamento do ponto de outubro',text:'Confira o cronograma para ajustes e aprovação do ponto referente ao mês de **outubro de 2026**.'}),
+  B('timeline',{title:'Cronograma',items:[{date:'05/11',t:'Prazo final para ajustes e aprovações no sistema',d:'Até as 18h.'},{date:'06/11',t:'Início da auditoria e fechamento do ponto',d:'Feito pelo Departamento Pessoal (DP).'}]}),
+  B('bullets',{title:'Responsabilidades do colaborador',style:'icon',icon:IC('user',{bg:'P',fg:'W'}),items:[{t:'Registrar diariamente a entrada, a saída e os intervalos no sistema de ponto',d:''},{t:'Acompanhar regularmente os seus registros e identificar eventuais inconsistências',d:''},{t:'Ajustar o ponto diretamente no sistema, sempre que necessário',d:''},{t:'Justificar corretamente as ocorrências identificadas',d:''},{t:'Fazer os ajustes dentro do prazo estabelecido pelo DP',d:''}]}),
+  B('bullets',{title:'Responsabilidades do gestor',style:'icon',icon:IC('users',{bg:'P',fg:'W'}),items:[{t:'Acompanhar os registros de ponto da sua equipe',d:''},{t:'Conferir as ocorrências e os ajustes feitos pelos colaboradores',d:''},{t:'Aprovar ou reprovar os ajustes dentro do prazo estabelecido pelo DP',d:''},{t:'Orientar o colaborador sempre que houver necessidade de correção ou esclarecimento',d:''}]}),
+  B('callout',{style:'soft',icon:IC('alert'),title:'Depois do fechamento, não há mais ajustes',text:'Todos os ajustes e aprovações devem ser feitos dentro do prazo definido pelo Departamento Pessoal. Após o fechamento do ponto, **não será possível** realizar novos ajustes ou aprovações no sistema.'}),
+  B('text',{text:'Por isso, pedimos atenção redobrada de colaboradores e gestores, garantindo que todos os registros sejam conferidos, ajustados e aprovados dentro do prazo.\n\nA colaboração de todos é fundamental para garantirmos a correta gestão da jornada de trabalho e o fechamento do ponto dentro do prazo.\n\nContamos com a colaboração de todos.'}),
+  B('button',{label:'Falar com o DP',url:'mailto:dp@dermage.com.br',align:'center'}),
+  B('footer',{text:'Equipes DP & RH'})]},
  campanha:{n:'Campanha',k:'Marketing',d:'Banner do KV, vídeo, antes e depois e materiais.',sub:'Nova campanha no ar',pre:'Veja o filme e baixe os materiais.',b:()=>[
   B('header',{tag:'Campanha'}),B('banner',{img:DI('campanha')}),
   B('title',{kicker:'No ar a partir de hoje',title:'Nome da campanha',text:'O conceito da campanha em duas frases.',asImg:'yes'}),
