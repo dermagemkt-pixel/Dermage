@@ -285,6 +285,8 @@ const C=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 
 const R=(x,y,w,h,r)=>`M${x+r} ${y}h${w-2*r}a${r} ${r} 0 0 1 ${r} ${r}v${h-2*r}a${r} ${r} 0 0 1 ${-r} ${r}h${-(w-2*r)}a${r} ${r} 0 0 1 ${-r} ${-r}v${-(h-2*r)}a${r} ${r} 0 0 1 ${r} ${-r}z`;
 const ICONS={
  check:['check','M20 6 9 17l-5-5'],
+ plus:['mais','M12 5v14M5 12h14'],
+ minus:['menos','M5 12h14'],
  calendar:['calendário',R(3,4,18,18,2),'M16 2v4M8 2v4M3 10h18'],
  clock:['relógio',C(12,12,10),'M12 6v6l4 2'],
  pin:['local','M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z',C(12,10,3)],
@@ -478,6 +480,15 @@ const TPL={
   B('bullets',{title:'Responsabilidades do gestor',style:'icon',icon:IC('users',{bg:'P',fg:'W'}),items:[{t:'Acompanhar os registros de ponto da sua equipe',d:''},{t:'Conferir as ocorrências e os ajustes feitos pelos colaboradores',d:''},{t:'Aprovar ou reprovar os ajustes dentro do prazo estabelecido pelo DP',d:''},{t:'Orientar o colaborador sempre que houver necessidade de correção ou esclarecimento',d:''}]}),
   B('callout',{style:'soft',icon:IC('alert'),title:'Depois do fechamento, não há mais ajustes',text:'Todos os ajustes e aprovações devem ser feitos dentro do prazo definido pelo Departamento Pessoal. Após o fechamento do ponto, **não será possível** realizar novos ajustes ou aprovações no sistema.'}),
   B('text',{text:'Por isso, pedimos atenção redobrada de colaboradores e gestores, garantindo que todos os registros sejam conferidos, ajustados e aprovados dentro do prazo.\n\nA colaboração de todos é fundamental para garantirmos a correta gestão da jornada de trabalho e o fechamento do ponto dentro do prazo.\n\nContamos com a colaboração de todos.'}),
+  B('button',{label:'Falar com o DP',url:'mailto:dp@dermage.com.br',align:'center'}),
+  B('footer',{text:'Equipes DP & RH'})]},
+ bancohoras:{n:'Fechamento do banco de horas',k:'RH',d:'Aviso aos gestores: prazo, saldo positivo, saldo negativo e onde acompanhar.',sub:'Banco de horas: o período atual termina em 31/12',pre:'Confira o saldo da sua equipe e planeje as compensações a tempo.',b:()=>[
+  B('header',{tag:'DP & RH'}),B('hero',{img:DI('bancohoras')}),
+  B('title',{kicker:'Fechamento do banco de horas',title:'O período atual termina em 31/12',text:''}),
+  B('text',{text:'Prezados gestores,\n\nLembramos que o período atual do banco de horas termina em **31/12/2026**. Pedimos atenção ao saldo de cada colaborador da sua equipe até essa data.'}),
+  B('iconlist',{cols:'2',items:[{icon:IC('plus',{bg:'P',fg:'W'}),t:'Saldo positivo',d:'Organize folgas ou saídas antecipadas para compensar as horas até o fim do período. Horas não compensadas serão pagas como horas extras.'},{icon:IC('minus',{bg:'P',fg:'W'}),t:'Saldo negativo',d:'Organize a reposição das horas até o fim do período. Horas não repostas serão descontadas na folha de pagamento do colaborador.'}]}),
+  B('callout',{style:'soft',icon:IC('phone'),title:'Acompanhe pelo Pontomais',text:'Todos os gestores podem acompanhar diariamente o banco de horas da equipe pelo aplicativo **Pontomais**. Recomendamos conferir os saldos o quanto antes, para haver tempo de planejar as compensações sem prejudicar a escala.'}),
+  B('text',{text:'Em caso de dúvidas, procurem o Departamento Pessoal.'}),
   B('button',{label:'Falar com o DP',url:'mailto:dp@dermage.com.br',align:'center'}),
   B('footer',{text:'Equipes DP & RH'})]},
  campanha:{n:'Campanha',k:'Marketing',d:'Banner do KV, vídeo, antes e depois e materiais.',sub:'Nova campanha no ar',pre:'Veja o filme e baixe os materiais.',b:()=>[
