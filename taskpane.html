@@ -767,7 +767,7 @@ root.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(!t)ret
 /* ---------- seleção e inspetor ---------- */
 const SCH={
  header:[['tag','Etiqueta (ex.: Lançamento, Aviso)','text'],['slogan','Slogan ao lado da logo (__palavra__ = sublinhado; apague para tirar)','text']],
- hero:[['img','Foto','photo'],['ratio','Proporção','sel',[['16:9','Paisagem 16:9'],['4:3','4:3'],['1:1','Quadrada'],['4:5','Retrato 4:5'],['orig','Original']]]],
+ hero:[['img','Foto','photo'],['ratio','Proporção','sel',[['16:9','Paisagem 16:9'],['4:3','4:3'],['1:1','Quadrada'],['4:5','Retrato 4:5'],['orig','Original (sem cortar)']]]],
  title:[['kicker','Chamada acima do título (opcional)','text'],['title','Título','area'],['asImg','Título como imagem (mantém a fonte da marca em todo Outlook)','sel',[['yes','Sim'],['no','Não, texto normal']]],['text','Texto','area']],
  text:[['text','Texto (use **negrito**; linha em branco = novo parágrafo)','area']],
  bullets:[['title','Título (opcional)','text'],['style','Marcador','sel',[['dot','Ponto'],['num','Números'],['check','Check'],['arrow','Seta'],['icon','Ícone'],['icons','Um ícone por item']]],['icon','Ícone do marcador','icon',null,k=>k.style==='icon'],['items','Itens','items',[['icon','Ícone (no marcador Um ícone por item)','icon'],['t','Texto','text'],['d','Detalhe (opcional)','text']]]],
@@ -790,7 +790,7 @@ const SCH={
  beforeafter:[['title','Título (opcional)','text'],['img1','Primeira foto','photo'],['l1','Etiqueta da primeira','text'],['img2','Segunda foto','photo'],['l2','Etiqueta da segunda','text'],['ratio','Proporção','sel',[['4:5','Retrato'],['1:1','Quadrada'],['4:3','Paisagem']]]],
  links:[['title','Título (opcional)','text'],['items','Links','items',[['icon','Ícone','icon'],['t','Nome','text'],['d','Descrição (opcional)','text'],['url','Link (https://…)','text']]]],
  faq:[['title','Título (opcional)','text'],['items','Perguntas','items',[['q','Pergunta','text'],['a','Resposta','area']]]],
- banner:[['img','Imagem (de ponta a ponta)','photo'],['ratio','Proporção','sel',[['16:9','16:9'],['3:1','Faixa 3:1'],['1:1','Quadrada'],['orig','Original']]],['url','Link ao clicar (opcional)','text']],
+ banner:[['img','Imagem (de ponta a ponta)','photo'],['ratio','Proporção','sel',[['16:9','16:9'],['3:1','Faixa 3:1'],['1:1','Quadrada'],['orig','Original (sem cortar)']]],['url','Link ao clicar (opcional)','text']],
  table:[['title','Título (opcional)','text'],['head','Cabeçalho (separe as colunas com |)','text'],['rows','Linhas: uma por linha, colunas separadas por |','area']],
  footer:[['text','Texto','area']]
 };
@@ -910,13 +910,29 @@ async function bdayModel(){try{const r=await fetch('modelos/colaboradores.xlsx')
 async function processFile(f,kind){
  if(!/^image\//.test(f.type))throw new Error('Envie uma imagem (JPG, PNG ou SVG).');
  const u=URL.createObjectURL(f);let img;try{img=await loadImg(u)}finally{URL.revokeObjectURL(u)}
- const max=kind==='logo'?900:1600,sc=Math.min(1,max/Math.max(img.naturalWidth||max,img.naturalHeight||max));
+ const max=kind==='logo'?900:1600,nw=img.naturalWidth||max,nh=img.naturalHeight||max,sc=Math.min(1,kind!=='logo'&&nh>nw*1.25?Math.min(1200/nw,4200/nh):max/Math.max(nw,nh));
  const c=document.createElement('canvas');c.width=Math.round((img.naturalWidth||max)*sc);c.height=Math.round((img.naturalHeight||max)*sc);const x=c.getContext('2d');
  const type=kind==='logo'?'image/png':'image/jpeg';if(type==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(img,0,0,c.width,c.height);
  if(assets){try{const blob=await new Promise(r=>c.toBlob(r,type,.88));const r=await assets.upload(blob,{type});return '/_blob/'+r.id}catch(e){console.warn(e)}}
  return c.toDataURL(type,.88);
 }
-async function applyFile(i,path,f,kind){toast('Preparando a foto…');try{const src=await processFile(f,kind);snap();setP(S.blocks[i],path,src);if(sel!==i)sel=i;full();toast('Foto adicionada')}catch(e){toast(e.message||'Não foi possível abrir essa imagem')}}
+/* fotos de topo (hero e banner): o quadro segue o formato da foto, sem cortar */
+const FRAMES={hero:['16:9','4:3','1:1','4:5'],banner:['16:9','3:1','1:1']};
+function imgSize(f){return new Promise(ok=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);ok({w:im.naturalWidth,h:im.naturalHeight})};im.onerror=()=>{URL.revokeObjectURL(u);ok(null)};im.src=u})}
+async function applyFile(i,path,f,kind){
+ const k=S.blocks[i],fr=k&&path==='img'&&kind==='photo'&&FRAMES[k.type];
+ if(fr&&/^image\//.test(f.type)){const d=await imgSize(f);
+  if(d&&d.w&&d.h){const r=d.w/d.h;
+   if(r<.75)return ask('Essa imagem é vertical demais para o topo','No topo, ela ficaria cortada ou comprida demais. Se for um comunicado escrito na própria arte, o ideal é passar o texto para o e-mail: fica legível no celular e dá para buscar depois. Se preferir, insira a arte inteira, sem cortar.',
+    ()=>{const c=$('#askOnly');placeFile(i,path,f,kind,{ratio:'orig',only:!!(c&&c.checked)})},
+    `<label class="row" style="gap:8px;margin:14px 0 0;cursor:pointer;align-items:flex-start"><input type="checkbox" id="askOnly" checked style="width:18px;height:18px;margin:2px 0 0;accent-color:var(--o)"><span style="font-size:14px">Usar só a arte<br><small style="color:var(--mut)">Tira o título e os textos do modelo. Dá para desfazer.</small></span></label>`,
+    {yes:'Inserir a arte inteira',no:'Escolher outra',noFn:()=>uploadTo(i,path,kind)});
+   const hit=fr.find(x=>Math.abs(r/RAT[x]-1)<=.02);return placeFile(i,path,f,kind,{ratio:hit||'orig'})}}
+ placeFile(i,path,f,kind)}
+async function placeFile(i,path,f,kind,o={}){toast('Preparando a foto…');try{const src=await processFile(f,kind);snap();const k=S.blocks[i];setP(k,path,src);let msg='Foto adicionada';
+  if(o.ratio){const was=k.ratio;k.ratio=o.ratio;if(o.ratio!==was)msg='Foto adicionada. O topo se ajustou ao formato dela, sem cortar.'}
+  if(o.only){S.blocks=S.blocks.filter((b,j)=>j===i||b.type==='header'||b.type==='footer');i=S.blocks.indexOf(k);msg='Arte inserida inteira. Para voltar os textos, use Desfazer.'}
+  sel=i;full();toast(msg)}catch(e){toast(e.message||'Não foi possível abrir essa imagem')}}
 
 /* ---------- abas, modelos, blocos ---------- */
 function view(v){$$('.nav button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));$$('.view').forEach(p=>p.classList.toggle('on',p.id==='v-'+v));if(v!=='mail'){sel=-1;inspector()}window.scrollTo(0,0);if(v==='mail')fit()}
@@ -943,9 +959,9 @@ $('#logoRm').onclick=()=>{snap();S.brand.logo='';full()};
 $('#brandSave').onclick=()=>{try{localStorage.setItem('dmg-brand',JSON.stringify(S.brand));teamBrand=clone(S.brand);toast('Marca salva: os próximos modelos já abrem com ela')}catch(e){toast('Não consegui salvar a marca (logo muito grande?)')}};
 
 /* ---------- confirmação ---------- */
-let askFn=null;
-function ask(t,p,fn,extra=''){$('#askT').textContent=t;$('#askP').textContent=p;$('#askX').innerHTML=extra;askFn=fn;$('#mAsk').classList.add('on');setTimeout(()=>($('#askX input')||$('#askYes')).focus(),30)}
-$('#askNo').onclick=()=>$('#mAsk').classList.remove('on');
+let askFn=null,askNoFn=null;
+function ask(t,p,fn,extra='',o={}){$('#askT').textContent=t;$('#askP').textContent=p;$('#askX').innerHTML=extra;$('#askYes').textContent=o.yes||'Confirmar';$('#askNo').textContent=o.no||'Cancelar';askFn=fn;askNoFn=o.noFn||null;$('#mAsk').classList.add('on');setTimeout(()=>($('#askX input:not([type=checkbox])')||$('#askYes')).focus(),30)}
+$('#askNo').onclick=()=>{$('#mAsk').classList.remove('on');const g=askNoFn;askNoFn=null;askFn=null;g&&g()};
 $('#askYes').onclick=()=>{$('#mAsk').classList.remove('on');const f=askFn;askFn=null;f&&f()};
 
 /* ---------- criador de ícones ---------- */
